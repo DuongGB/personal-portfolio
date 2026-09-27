@@ -235,14 +235,6 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Floating Decorative Badges */}
-            <div className="absolute -top-3 -right-3 hidden sm:flex items-center gap-1.5 rounded-xl border border-zinc-200/80 bg-white/95 px-3 py-1.5 shadow-lg backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/95 text-xs font-mono-tech font-bold text-zinc-800 dark:text-white">
-              <Zap className="h-3.5 w-3.5 text-amber-500" />
-              <span>{t("hero.console.kafkaBadge")}</span>
-            </div>
-
-
-
           </div>
 
         </div>

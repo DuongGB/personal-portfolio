@@ -1,0 +1,16 @@
+{
+  "username": "DuongGB",
+  "totalRepos": 24,
+  "totalLines": 178200,
+  "totalLinesFormatted": "178k+",
+  "totalSourceBytes": 8729047,
+  "languages": [
+    { "name": "Java", "bytes": 2982355, "estimatedLines": 78483, "percentage": 34.2 },
+    { "name": "JavaScript", "bytes": 2506040, "estimatedLines": 73707, "percentage": 28.7 },
+    { "name": "TypeScript", "bytes": 925463, "estimatedLines": 25707, "percentage": 10.6 },
+    { "name": "HTML", "bytes": 1480232, "estimatedLines": 42292, "percentage": 17.0 },
+    { "name": "CSS / SCSS", "bytes": 824895, "estimatedLines": 27495, "percentage": 9.4 },
+    { "name": "Others", "bytes": 10062, "estimatedLines": 350, "percentage": 0.1 }
+  ],
+  "lastUpdated": "2026-09-27T09:12:00.000Z"
+}

@@ -1,15 +1,17 @@
 import { Award, Briefcase, Building2, CheckCircle2, Code2, GraduationCap, Layers, Server, ShieldCheck, Sparkles, Target, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import SectionHeader from "./SectionHeader";
+import { useGithubStats } from "../hooks/useGithubStats";
 
 export default function About() {
   const { t } = useTranslation();
+  const { locFormatted, totalRepos } = useGithubStats();
 
   const stats = [
     { icon: Briefcase, value: "1+", label: t("about.stats.experience"), detail: t("about.stats.experienceDetail") },
-    { icon: Code2, value: "5+", label: t("about.stats.projects"), detail: t("about.stats.projectsDetail") },
+    { icon: Code2, value: `${totalRepos || 24}+`, label: t("about.stats.projects"), detail: t("about.stats.projectsDetail") },
     { icon: Award, value: "3.22", label: t("about.stats.gpa"), detail: t("about.stats.gpaDetail") },
-    { icon: Zap, value: "47.2k+", label: t("about.stats.loc"), detail: t("about.stats.locDetail") },
+    { icon: Zap, value: locFormatted, label: t("about.stats.loc"), detail: t("about.stats.locDetail") },
   ];
 
   const archPillars = [
