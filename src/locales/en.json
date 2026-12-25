@@ -193,10 +193,12 @@
   "aiChat": {
     "title": "AI Assistant",
     "statusOnline": "Gemini Online",
-    "statusOffline": "Offline Mode",
-    "suggestedTitle": "Suggested questions",
+    "statusOffline": "Demo Mode",
+    "suggestedTitle": "Ask me anything",
+    "welcomeHeading": "How can I help you?",
+    "resetChat": "New conversation",
     "placeholder": "Ask about Duong's projects, skills...",
-    "hint": "Press Enter to send · Shift+Enter for new line",
+    "hint": "Enter to send · Shift+Enter for new line",
     "quotaError": "The AI service free quota has been exceeded for this minute. Temporarily switching to fast Demo response mode.",
     "connError": "Connection error occurred: {{error}}. Please try again."
   },

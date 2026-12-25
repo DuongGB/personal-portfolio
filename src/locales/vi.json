@@ -194,10 +194,12 @@
   "aiChat": {
     "title": "Trợ lý AI",
     "statusOnline": "Gemini Trực tuyến",
-    "statusOffline": "Chế độ Ngoại tuyến",
-    "suggestedTitle": "Gợi ý câu hỏi",
+    "statusOffline": "Chế độ Demo",
+    "suggestedTitle": "Gợi ý câu hỏi nhanh",
+    "welcomeHeading": "Tôi có thể giúp gì cho bạn?",
+    "resetChat": "Cuộc trò chuyện mới",
     "placeholder": "Hỏi về dự án, kỹ năng của Dương...",
-    "hint": "Nhấn Enter để gửi · Shift+Enter để xuống dòng",
+    "hint": "Enter để gửi · Shift+Enter để xuống dòng",
     "quotaError": "Lượt gọi AI miễn phí hiện đã đạt giới hạn trong phút này. Hệ thống tự động chuyển sang chế độ Demo phản hồi nhanh.",
     "connError": "Đã xảy ra lỗi kết nối: {{error}}. Vui lòng thử lại."
   },

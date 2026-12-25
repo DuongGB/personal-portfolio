@@ -2,19 +2,19 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowRight,
-  Brain,
-  Code2,
+  CheckCircle2,
   Download,
   Mail,
   MapPin,
-  Server,
-  Zap,
+  Sparkles,
 } from 'lucide-react';
 import { Github, Linkedin } from './icons/CustomSocials';
 import avatar from '@/assets/avt.jpg';
 import { CV_URL, EMAIL } from '@/utils/data';
 import SeasonalBanner from '@/seasonal/SeasonalBanner';
 import SeasonalDecorLayer from '@/seasonal/SeasonalDecorLayer';
+import { useSeasonalTheme } from '@/seasonal/useSeasonalTheme';
+import { SeasonalEmblemIcon } from '@/seasonal/motifs';
 
 const SOCIAL_LINKS = [
   { icon: Github, href: 'https://github.com/DuongGB', label: 'GitHub' },
@@ -28,14 +28,8 @@ const SOCIAL_LINKS = [
 
 export default function Hero() {
   const { t } = useTranslation();
+  const { activeEvent } = useSeasonalTheme();
   const prefersReducedMotion = useReducedMotion();
-
-  const archStack = [
-    { label: 'Spring Boot 3', type: t('hero.console.backendCore'), icon: Server },
-    { label: 'React 19', type: t('hero.console.modernFrontend'), icon: Code2 },
-    { label: 'WebSocket & Kafka', type: t('hero.console.realtime'), icon: Zap },
-    { label: 'AI Integration', type: t('hero.console.intelligentLayer'), icon: Brain },
-  ];
 
   const enterProps = prefersReducedMotion
     ? {}
@@ -74,7 +68,7 @@ export default function Hero() {
             <p className="mt-3 text-[15px] font-medium text-[var(--ink-secondary)] sm:text-[15.5px]">
               {t('hero.roleFullstack')}
               <span className="mx-2 text-[var(--border-strong)]">·</span>
-              <span className="text-[var(--accent)] font-semibold">{t('hero.roleSpringBoot')}</span>
+              <span className="font-semibold text-[var(--accent)]">{t('hero.roleSpringBoot')}</span>
               <span className="mx-2 text-[var(--border-strong)]">·</span>
               {t('hero.roleAI')}
             </p>
@@ -130,7 +124,7 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Right Column: Clean Hairline Engineer Snapshot Card */}
+          {/* Right Column: Clean Minimalist Avatar & Basic Profile Card */}
           <motion.div
             {...(prefersReducedMotion
               ? {}
@@ -141,52 +135,64 @@ export default function Hero() {
                 })}
             className="mx-auto w-full max-w-[460px] lg:max-w-none"
           >
-            <div className="surface-card p-6 sm:p-7">
-              {/* Profile Header */}
-              <div className="flex items-center gap-4 pb-6 border-b border-[var(--border-hairline)]">
-                <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
-                  <img
-                    src={avatar}
-                    alt="Duong Nguyen"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h2 className="truncate text-lg font-bold tracking-tight text-[var(--ink-primary)]">
-                      Duong Nguyen
-                    </h2>
+            <div className="surface-card relative overflow-hidden p-6 sm:p-8">
+              {/* Subtle seasonal top hairline accent when a holiday is active */}
+              {activeEvent && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-80"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, transparent 5%, var(--accent) 35%, var(--season-secondary) 65%, transparent 95%)',
+                  }}
+                />
+              )}
+
+              {/* Avatar + Basic Personal Information */}
+              <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:text-left">
+                <div className="relative shrink-0">
+                  <div className="h-28 w-28 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] shadow-sm sm:h-32 sm:w-32">
+                    <img
+                      src={avatar}
+                      alt="Duong Nguyen"
+                      className="h-full w-full object-cover"
+                    />
                   </div>
-                  <p className="mt-0.5 truncate text-xs text-[var(--ink-secondary)]">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-on)] ring-[3px] ring-[var(--bg-surface)] shadow-sm"
+                  >
+                    {activeEvent ? (
+                      <SeasonalEmblemIcon
+                        eventId={activeEvent.id}
+                        className="h-4 w-4"
+                        monochrome
+                      />
+                    ) : (
+                      <Sparkles className="h-4 w-4" />
+                    )}
+                  </span>
+                </div>
+
+                <div className="min-w-0 space-y-2">
+                  <p className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[var(--accent)]">
+                    <MapPin className="h-3.5 w-3.5 shrink-0" />
+                    <span>{t('hero.console.location')}</span>
+                  </p>
+
+                  <h2 className="text-2xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-[1.625rem]">
+                    Duong Nguyen
+                  </h2>
+
+                  <p className="font-mono-tech text-xs text-[var(--ink-secondary)] sm:text-[13px]">
                     {t('hero.console.education')}
                   </p>
-                  <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-muted)]">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
-                    <span className="truncate">{t('hero.console.location')}</span>
+
+                  <p className="inline-flex items-center gap-1.5 pt-0.5 text-xs font-semibold text-[var(--accent)] sm:text-[13px]">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    <span>{t('hero.console.mindset')}</span>
                   </p>
                 </div>
-              </div>
-
-              {/* Core Architecture Stack Rows */}
-              <div className="mt-5 space-y-2.5">
-                {archStack.map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/65 px-3.5 py-3 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)]"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--accent)]">
-                        <item.icon className="h-4 w-4" />
-                      </span>
-                      <div className="flex flex-wrap items-baseline gap-x-1.5 min-w-0">
-                        <span className="text-[13px] font-semibold text-[var(--ink-primary)]">
-                          {item.label}
-                        </span>
-                        <span className="text-xs text-[var(--ink-muted)]">— {item.type}</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
           </motion.div>
