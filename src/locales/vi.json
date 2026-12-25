@@ -26,7 +26,7 @@
     "ctaHint": "Luồng đề xuất cho nhà tuyển dụng: xem dự án, tải CV, rồi gửi email phỏng vấn.",
     "connect": "KẾT NỐI:",
     "console": {
-      "title": "kỸ SƯ PHÂN MỀM",
+      "title": "KỸ SƯ PHẦN MỀM",
       "status": "SẴN SÀNG",
       "location": "TP. Hồ Chí Minh, Việt Nam",
       "education": "Cử nhân Kỹ thuật Phần mềm (IUH)",
@@ -207,5 +207,67 @@
     "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ",
     "messageShort": "Tin nhắn phải có ít nhất 10 ký tự",
     "messageLong": "Tin nhắn quá dài"
+  },
+  "seasonal": {
+    "buttonAuto": "Mùa lễ",
+    "buttonOff": "Mặc định",
+    "previewTag": "Xem thử",
+    "resetAuto": "Về tự động",
+    "sheetTitle": "Chủ đề Dịp lễ Việt Nam",
+    "sheetSubtitle": "Tự động kích hoạt theo lịch Dương & Âm lịch Việt Nam (UTC+7).",
+    "modeAuto": "Tự động theo lịch Việt Nam",
+    "modeAutoToday": "Hôm nay: {{event}}",
+    "modeAutoNormalDay": "Ngày thường — giao diện tối giản mặc định",
+    "modeOff": "Tắt trang trí (Mặc định)",
+    "modeOffDesc": "Giữ giao diện tối giản nguyên bản quanh năm",
+    "previewHeading": "Xem thử 7 dịp lễ lớn",
+    "motionLabel": "Hiệu ứng chuyển động nhẹ",
+    "motionDesc": "Cánh hoa, đèn lồng hoặc tuyết rơi nhẹ ở Hero",
+    "dismissBanner": "Đóng dải chào mừng dịp lễ",
+    "activeFooterNote": "Chủ đề lễ hội · {{event}}",
+    "events": {
+      "tet-nguyen-dan": {
+        "name": "Tết Nguyên Đán",
+        "shortLabel": "Tết",
+        "dateLabel": "23/12 – 10/01 ÂL",
+        "greeting": "Chúc Mừng Năm Mới · Vạn Sự An Khang & Thịnh Vượng"
+      },
+      "quoc-khanh": {
+        "name": "Quốc Khánh 2/9",
+        "shortLabel": "2/9",
+        "dateLabel": "29/08 – 04/09",
+        "greeting": "Chào Mừng Ngày Quốc Khánh Nước CHXHCN Việt Nam 2/9"
+      },
+      "trung-thu": {
+        "name": "Tết Trung Thu",
+        "shortLabel": "Trung Thu",
+        "dateLabel": "10/08 – 16/08 ÂL",
+        "greeting": "Tết Trung Thu Đoàn Viên · An Yên Dưới Ánh Trăng Rằm"
+      },
+      "giai-phong-mien-nam": {
+        "name": "30/4 – Quốc tế Lao động 1/5",
+        "shortLabel": "30/4",
+        "dateLabel": "27/04 – 02/05",
+        "greeting": "Chào Mừng Ngày Giải Phóng Miền Nam 30/4 & Quốc Tế Lao Động 1/5"
+      },
+      "gio-to-hung-vuong": {
+        "name": "Giỗ Tổ Hùng Vương",
+        "shortLabel": "Giỗ Tổ",
+        "dateLabel": "08/03 – 10/03 ÂL",
+        "greeting": "Giỗ Tổ Hùng Vương 10/3 Âm Lịch · Uống Nước Nhớ Nguồn"
+      },
+      "giang-sinh": {
+        "name": "Giáng Sinh",
+        "shortLabel": "Giáng Sinh",
+        "dateLabel": "18/12 – 26/12",
+        "greeting": "Giáng Sinh An Lành · Chúc Bạn Một Mùa Lễ Ấm Áp"
+      },
+      "tet-duong-lich": {
+        "name": "Tết Dương Lịch",
+        "shortLabel": "Năm Mới",
+        "dateLabel": "30/12 – 02/01",
+        "greeting": "Chúc Mừng Năm Mới · Khởi Đầu Hứng Khởi Cho Những Dự Án Mới"
+      }
+    }
   }
 }

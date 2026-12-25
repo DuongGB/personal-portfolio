@@ -27,7 +27,7 @@
     "connect": "CONNECT:",
     "console": {
       "title": "SOFTWARE ENGINEERING",
-      "status": "AVAILIBLE",
+      "status": "AVAILABLE",
       "location": "Ho Chi Minh City, Vietnam",
       "education": "Software Engineering Graduate (IUH)",
       "mindset": "Production-Ready Mindset",
@@ -206,5 +206,67 @@
     "emailInvalid": "Please enter a valid email address",
     "messageShort": "Message must be at least 10 characters",
     "messageLong": "Message too long"
+  },
+  "seasonal": {
+    "buttonAuto": "Season",
+    "buttonOff": "Default",
+    "previewTag": "Preview",
+    "resetAuto": "Back to Auto",
+    "sheetTitle": "Vietnamese Seasonal Themes",
+    "sheetSubtitle": "Automatically adapts to Vietnam's major solar & lunar holidays (UTC+7).",
+    "modeAuto": "Auto (Vietnam Calendar)",
+    "modeAutoToday": "Active today: {{event}}",
+    "modeAutoNormalDay": "Ordinary day — default minimalist theme",
+    "modeOff": "Default Only (No Decorations)",
+    "modeOffDesc": "Keep pure minimalist styling year-round",
+    "previewHeading": "Preview Major Holidays",
+    "motionLabel": "Ambient Animations",
+    "motionDesc": "Subtle petals, lanterns, or snow in Hero",
+    "dismissBanner": "Dismiss holiday banner",
+    "activeFooterNote": "Seasonal theme · {{event}}",
+    "events": {
+      "tet-nguyen-dan": {
+        "name": "Lunar New Year (Tết)",
+        "shortLabel": "Tết",
+        "dateLabel": "23/12 – 10/01 Lunar",
+        "greeting": "Happy Lunar New Year · Wishing you health, clarity, and prosperity"
+      },
+      "quoc-khanh": {
+        "name": "Vietnam National Day",
+        "shortLabel": "Sep 2",
+        "dateLabel": "Aug 29 – Sep 4",
+        "greeting": "Celebrating Vietnam National Day (September 2)"
+      },
+      "trung-thu": {
+        "name": "Mid-Autumn Festival",
+        "shortLabel": "Mid-Autumn",
+        "dateLabel": "10/08 – 16/08 Lunar",
+        "greeting": "Warm Mid-Autumn Festival · Reunion under the harvest moon"
+      },
+      "giai-phong-mien-nam": {
+        "name": "Reunification & Labor Day",
+        "shortLabel": "Apr 30",
+        "dateLabel": "Apr 27 – May 2",
+        "greeting": "Honoring Reunification Day (Apr 30) & International Workers' Day (May 1)"
+      },
+      "gio-to-hung-vuong": {
+        "name": "Hung Kings' Commemoration",
+        "shortLabel": "Hung Kings",
+        "dateLabel": "08/03 – 10/03 Lunar",
+        "greeting": "Remembering the Hung Kings · Honoring Vietnamese heritage"
+      },
+      "giang-sinh": {
+        "name": "Christmas Season",
+        "shortLabel": "Christmas",
+        "dateLabel": "Dec 18 – Dec 26",
+        "greeting": "Season's Greetings · Wishing you a peaceful and joyful Christmas"
+      },
+      "tet-duong-lich": {
+        "name": "New Year's Day",
+        "shortLabel": "New Year",
+        "dateLabel": "Dec 30 – Jan 2",
+        "greeting": "Happy New Year · Fresh energy for bold projects ahead"
+      }
+    }
   }
 }

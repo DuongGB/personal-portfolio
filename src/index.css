@@ -1,31 +1,252 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ── Cupertino Minimalist Neutral & Default Accent System ─────────────── */
+:root {
+  --bg-canvas: #FAF9F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3F1EC;
+  --bg-glass: rgba(250, 249, 246, 0.80);
+  --border-hairline: rgba(20, 20, 22, 0.08);
+  --border-strong: rgba(20, 20, 22, 0.16);
+
+  --ink-primary: #141416;
+  --ink-secondary: #52525B;
+  --ink-muted: #71717A;
+
+  --accent: #0F766E;
+  --accent-hover: #115E59;
+  --accent-soft: rgba(15, 118, 110, 0.09);
+  --accent-on: #FFFFFF;
+
+  --season-secondary: #0F766E;
+  --season-banner-bg: rgba(15, 118, 110, 0.08);
+  --season-banner-border: rgba(15, 118, 110, 0.22);
+  --season-banner-text: #115E59;
+  --season-glow: rgba(15, 118, 110, 0.08);
+}
+
+.dark {
+  --bg-canvas: #0A0A0C;
+  --bg-surface: #121215;
+  --bg-subtle: #1A1A1F;
+  --bg-glass: rgba(14, 14, 18, 0.80);
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --ink-primary: #F5F5F7;
+  --ink-secondary: #A1A1AA;
+  --ink-muted: #71717A;
+
+  --accent: #2DD4BF;
+  --accent-hover: #5EEAD4;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-on: #0A0A0C;
+
+  --season-secondary: #2DD4BF;
+  --season-banner-bg: rgba(45, 212, 191, 0.10);
+  --season-banner-border: rgba(45, 212, 191, 0.24);
+  --season-banner-text: #5EEAD4;
+  --season-glow: rgba(45, 212, 191, 0.10);
+}
+
+/* ── 1. Tết Nguyên Đán (Lunar New Year: Vermilion & Champagne Gold) ──── */
+html[data-season="tet-nguyen-dan"] {
+  --accent: #B91C1C;
+  --accent-hover: #991B1B;
+  --accent-soft: rgba(185, 28, 28, 0.09);
+  --accent-on: #FFFFFF;
+  --season-secondary: #9A6B12;
+  --season-banner-bg: linear-gradient(90deg, rgba(185, 28, 28, 0.08), rgba(217, 155, 38, 0.11));
+  --season-banner-border: rgba(185, 28, 28, 0.22);
+  --season-banner-text: #881313;
+  --season-glow: rgba(185, 28, 28, 0.10);
+}
+
+html.dark[data-season="tet-nguyen-dan"] {
+  --accent: #F87171;
+  --accent-hover: #FCA5A5;
+  --accent-soft: rgba(248, 113, 113, 0.13);
+  --accent-on: #0A0A0C;
+  --season-secondary: #FBBF24;
+  --season-banner-bg: linear-gradient(90deg, rgba(185, 28, 28, 0.20), rgba(217, 155, 38, 0.16));
+  --season-banner-border: rgba(251, 191, 36, 0.28);
+  --season-banner-text: #FDE68A;
+  --season-glow: rgba(220, 38, 38, 0.14);
+}
+
+/* ── 2. Quốc Khánh 2/9 (Vietnam National Day: Patriotic Crimson & Gold) ─ */
+html[data-season="quoc-khanh"] {
+  --accent: #BE121E;
+  --accent-hover: #991B1B;
+  --accent-soft: rgba(190, 18, 30, 0.09);
+  --accent-on: #FFFFFF;
+  --season-secondary: #9A6B06;
+  --season-banner-bg: linear-gradient(90deg, rgba(190, 18, 30, 0.09), rgba(234, 179, 8, 0.11));
+  --season-banner-border: rgba(190, 18, 30, 0.24);
+  --season-banner-text: #881313;
+  --season-glow: rgba(190, 18, 30, 0.10);
+}
+
+html.dark[data-season="quoc-khanh"] {
+  --accent: #F87171;
+  --accent-hover: #FCA5A5;
+  --accent-soft: rgba(248, 113, 113, 0.13);
+  --accent-on: #0A0A0C;
+  --season-secondary: #FACC15;
+  --season-banner-bg: linear-gradient(90deg, rgba(190, 18, 30, 0.22), rgba(234, 179, 8, 0.14));
+  --season-banner-border: rgba(250, 204, 21, 0.28);
+  --season-banner-text: #FEF08A;
+  --season-glow: rgba(220, 38, 38, 0.14);
+}
+
+/* ── 3. Tết Trung Thu (Mid-Autumn: Moonlit Amber & Deep Night Indigo) ── */
+html[data-season="trung-thu"] {
+  --accent: #9A4809;
+  --accent-hover: #78350F;
+  --accent-soft: rgba(180, 83, 9, 0.09);
+  --accent-on: #FFFFFF;
+  --season-secondary: #1E3A8A;
+  --season-banner-bg: linear-gradient(90deg, rgba(30, 58, 138, 0.07), rgba(217, 119, 6, 0.11));
+  --season-banner-border: rgba(180, 83, 9, 0.25);
+  --season-banner-text: #78350F;
+  --season-glow: rgba(217, 119, 6, 0.11);
+}
+
+html.dark[data-season="trung-thu"] {
+  --accent: #FBBF24;
+  --accent-hover: #FCD34D;
+  --accent-soft: rgba(251, 191, 36, 0.13);
+  --accent-on: #0A0A0C;
+  --season-secondary: #93C5FD;
+  --season-banner-bg: linear-gradient(90deg, rgba(30, 58, 138, 0.24), rgba(217, 119, 6, 0.16));
+  --season-banner-border: rgba(251, 191, 36, 0.28);
+  --season-banner-text: #FDE68A;
+  --season-glow: rgba(245, 158, 11, 0.14);
+}
+
+/* ── 4. 30/4 – 1/5 (Reunification & Labor Day: Crimson Rose & Gold) ──── */
+html[data-season="giai-phong-mien-nam"] {
+  --accent: #B91C3B;
+  --accent-hover: #9F1239;
+  --accent-soft: rgba(185, 28, 59, 0.09);
+  --accent-on: #FFFFFF;
+  --season-secondary: #9A6B06;
+  --season-banner-bg: linear-gradient(90deg, rgba(185, 28, 59, 0.08), rgba(234, 179, 8, 0.10));
+  --season-banner-border: rgba(185, 28, 59, 0.22);
+  --season-banner-text: #881337;
+  --season-glow: rgba(185, 28, 59, 0.09);
+}
+
+html.dark[data-season="giai-phong-mien-nam"] {
+  --accent: #FB7185;
+  --accent-hover: #FDA4AF;
+  --accent-soft: rgba(251, 113, 133, 0.13);
+  --accent-on: #0A0A0C;
+  --season-secondary: #FACC15;
+  --season-banner-bg: linear-gradient(90deg, rgba(190, 18, 60, 0.22), rgba(234, 179, 8, 0.14));
+  --season-banner-border: rgba(251, 113, 133, 0.28);
+  --season-banner-text: #FEF08A;
+  --season-glow: rgba(225, 29, 72, 0.14);
+}
+
+/* ── 5. Giỗ Tổ Hùng Vương (Hung Kings' Day: Bronze Lacquer & Antique Gold) */
+html[data-season="gio-to-hung-vuong"] {
+  --accent: #9A3412;
+  --accent-hover: #7C2D12;
+  --accent-soft: rgba(154, 52, 18, 0.09);
+  --accent-on: #FFFFFF;
+  --season-secondary: #854D0E;
+  --season-banner-bg: linear-gradient(90deg, rgba(154, 52, 18, 0.08), rgba(161, 98, 7, 0.10));
+  --season-banner-border: rgba(154, 52, 18, 0.22);
+  --season-banner-text: #7C2D12;
+  --season-glow: rgba(154, 52, 18, 0.10);
+}
+
+html.dark[data-season="gio-to-hung-vuong"] {
+  --accent: #FB923C;
+  --accent-hover: #FDBA74;
+  --accent-soft: rgba(251, 146, 60, 0.13);
+  --accent-on: #0A0A0C;
+  --season-secondary: #FBBF24;
+  --season-banner-bg: linear-gradient(90deg, rgba(154, 52, 18, 0.24), rgba(180, 83, 9, 0.16));
+  --season-banner-border: rgba(251, 146, 60, 0.28);
+  --season-banner-text: #FDE68A;
+  --season-glow: rgba(234, 88, 12, 0.14);
+}
+
+/* ── 6. Giáng Sinh (Christmas: Pine Emerald & Mulled Crimson Hints) ──── */
+html[data-season="giang-sinh"] {
+  --accent: #157347;
+  --accent-hover: #14532D;
+  --accent-soft: rgba(21, 115, 71, 0.09);
+  --accent-on: #FFFFFF;
+  --season-secondary: #B91C1C;
+  --season-banner-bg: linear-gradient(90deg, rgba(21, 115, 71, 0.08), rgba(185, 28, 28, 0.07));
+  --season-banner-border: rgba(21, 115, 71, 0.22);
+  --season-banner-text: #14532D;
+  --season-glow: rgba(21, 115, 71, 0.10);
+}
+
+html.dark[data-season="giang-sinh"] {
+  --accent: #4ADE80;
+  --accent-hover: #86EFAC;
+  --accent-soft: rgba(74, 222, 128, 0.12);
+  --accent-on: #0A0A0C;
+  --season-secondary: #F87171;
+  --season-banner-bg: linear-gradient(90deg, rgba(21, 128, 61, 0.22), rgba(185, 28, 28, 0.14));
+  --season-banner-border: rgba(74, 222, 128, 0.26);
+  --season-banner-text: #BBF7D0;
+  --season-glow: rgba(34, 197, 94, 0.12);
+}
+
+/* ── 7. Tết Dương lịch (New Year's Day: Champagne Gold & Slate) ──────── */
+html[data-season="tet-duong-lich"] {
+  --accent: #8C5E08;
+  --accent-hover: #6B4605;
+  --accent-soft: rgba(140, 94, 8, 0.09);
+  --accent-on: #FFFFFF;
+  --season-secondary: #334155;
+  --season-banner-bg: linear-gradient(90deg, rgba(140, 94, 8, 0.08), rgba(51, 65, 85, 0.07));
+  --season-banner-border: rgba(140, 94, 8, 0.24);
+  --season-banner-text: #6B4605;
+  --season-glow: rgba(180, 130, 34, 0.10);
+}
+
+html.dark[data-season="tet-duong-lich"] {
+  --accent: #F5C451;
+  --accent-hover: #FDE08D;
+  --accent-soft: rgba(245, 196, 81, 0.13);
+  --accent-on: #0A0A0C;
+  --season-secondary: #CBD5E1;
+  --season-banner-bg: linear-gradient(90deg, rgba(180, 130, 34, 0.20), rgba(51, 65, 85, 0.22));
+  --season-banner-border: rgba(245, 196, 81, 0.28);
+  --season-banner-text: #FEF3C7;
+  --season-glow: rgba(245, 196, 81, 0.13);
+}
+
+/* ── Base Document & Typography ──────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: 96px;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   font-family: var(--font-sans);
-  background-color: #f8fafc;
-  color: #09090b;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-}
-
-.dark body {
-  background-color: #09090b;
-  color: #f8fafc;
+  transition: background-color 240ms ease, color 240ms ease;
 }
 
 button,
@@ -38,113 +259,62 @@ textarea {
 button,
 a {
   transition-property: color, background-color, border-color, transform, box-shadow, opacity;
-  transition-duration: 220ms;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 ::selection {
-  background: #0d9488;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-on);
 }
 
-/* ── Custom Scrollbar ────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Custom Scrollbar ────────────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--bg-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--border-strong);
   border-radius: 9999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+/* ── Cupertino Hairline Surfaces & Utilities ─────────────────────────── */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(20, 20, 22, 0.03), 0 10px 28px -20px rgba(20, 20, 22, 0.09);
 }
 
-.dark ::-webkit-scrollbar-track {
-  background: #09090b;
+.dark .surface-card {
+  box-shadow: none;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #27272a;
+.surface-glass {
+  background-color: var(--bg-glass);
+  border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
 }
 
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
-}
-
-/* ── Tech Background Patterns ───────────────────────────────────────── */
-.tech-grid-pattern {
-  background-image: 
-    linear-gradient(to right, rgba(13, 148, 136, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(13, 148, 136, 0.05) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-.dark .tech-grid-pattern {
-  background-image: 
-    linear-gradient(to right, rgba(20, 184, 166, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 184, 166, 0.07) 1px, transparent 1px);
-}
-
-.mesh-ambient-light {
-  background: radial-gradient(circle at 50% 0%, rgba(13, 148, 136, 0.08), transparent 70%),
-              radial-gradient(circle at 100% 30%, rgba(59, 130, 246, 0.05), transparent 60%);
-}
-
-.dark .mesh-ambient-dark {
-  background: radial-gradient(circle at 50% -10%, rgba(20, 184, 166, 0.15), transparent 70%),
-              radial-gradient(circle at 100% 25%, rgba(99, 102, 241, 0.08), transparent 60%);
-}
-
-/* ── Nested Hardware Architecture (Double-Bezel) ──────────────────── */
-.bezel-outer {
-  border-radius: 1.75rem;
-  padding: 0.375rem;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 249, 0.6));
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.06);
-}
-
-.dark .bezel-outer {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7);
-}
-
-.bezel-inner {
-  border-radius: calc(1.75rem - 0.375rem);
-  background: #ffffff;
-  border: 1px solid rgba(226, 232, 240, 0.6);
-}
-
-.dark .bezel-inner {
-  background: #111115;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
-}
-
-/* ── Typography & Text Helpers ───────────────────────────────────── */
 .font-mono-tech {
   font-family: var(--font-mono);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #09090b 30%, #0d9488 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.dark .text-gradient {
-  background: linear-gradient(135deg, #ffffff 40%, #2dd4bf 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .line-clamp-1 {
@@ -168,38 +338,88 @@ a {
   overflow: hidden;
 }
 
-.line-clamp-4 {
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-/* ── Animated Indicator & Pulses ─────────────────────────────────── */
-@keyframes radar-ping {
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── GPU-Composited Seasonal Ambient Keyframes (transform + opacity) ─── */
+@keyframes seasonal-fall {
   0% {
-    transform: scale(0.9);
-    opacity: 0.8;
-  }
-  70% {
-    transform: scale(2.2);
+    transform: translate3d(0, -12%, 0) rotate(0deg);
     opacity: 0;
+  }
+  12% {
+    opacity: var(--p-opacity, 0.55);
+  }
+  85% {
+    opacity: var(--p-opacity, 0.55);
   }
   100% {
-    transform: scale(2.2);
+    transform: translate3d(var(--p-drift, 28px), 108vh, 0) rotate(160deg);
     opacity: 0;
   }
 }
 
-.radar-dot {
-  animation: radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+@keyframes seasonal-rise {
+  0% {
+    transform: translate3d(0, 108%, 0) scale(0.92);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--p-opacity, 0.52);
+  }
+  85% {
+    opacity: var(--p-opacity, 0.52);
+  }
+  100% {
+    transform: translate3d(var(--p-drift, -20px), -14%, 0) scale(1.04);
+    opacity: 0;
+  }
 }
 
-/* ── AI Chat Widget Animations ───────────────────────────────────── */
+@keyframes seasonal-twinkle {
+  0%, 100% {
+    transform: scale(0.82);
+    opacity: 0.14;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: var(--p-opacity, 0.48);
+  }
+}
+
+.seasonal-particle {
+  will-change: transform, opacity;
+}
+
+.seasonal-particle-fall {
+  animation: seasonal-fall var(--p-duration, 14s) linear var(--p-delay, 0s) infinite;
+}
+
+.seasonal-particle-rise {
+  animation: seasonal-rise var(--p-duration, 16s) ease-in-out var(--p-delay, 0s) infinite;
+}
+
+.seasonal-particle-twinkle {
+  animation: seasonal-twinkle var(--p-duration, 5.5s) ease-in-out var(--p-delay, 0s) infinite;
+}
+
+html[data-seasonal-motion="paused"] .seasonal-particle,
+[data-paused="true"] .seasonal-particle {
+  animation-play-state: paused !important;
+  opacity: 0 !important;
+}
+
+/* ── AI Chat Widget Animations ───────────────────────────────────────── */
 @keyframes ai-slide-up {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.97);
+    transform: translateY(12px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -208,7 +428,7 @@ a {
 }
 
 .ai-chat-panel {
-  animation: ai-slide-up 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: ai-slide-up 0.22s cubic-bezier(0.23, 1, 0.32, 1) forwards;
   transform-origin: bottom right;
 }
 
@@ -218,7 +438,7 @@ a {
     opacity: 0.4;
   }
   40% {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     opacity: 1;
   }
 }
@@ -227,10 +447,19 @@ a {
   animation: ai-dot-bounce 1.2s ease-in-out infinite;
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* ── Reduced Motion Accessibility ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .seasonal-particle {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .ai-chat-panel,
+  .ai-dot {
+    animation: none !important;
+  }
 }
