@@ -1,26 +1,51 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react';
+
+function readStoredTheme(): string | null {
+  try {
+    return localStorage.getItem('theme');
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredTheme(value: 'dark' | 'light'): void {
+  try {
+    localStorage.setItem('theme', value);
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
 
 export function useTheme() {
   const [isDark, setIsDark] = useState<boolean>(() => {
-    const stored = localStorage.getItem('theme')
-    if (stored) return stored === 'dark'
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-  })
+    const stored = readStoredTheme();
+    if (stored) return stored === 'dark';
+    return typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : false;
+  });
 
   useEffect(() => {
-    const root = document.documentElement
+    const root = document.documentElement;
+    const themeColor = isDark ? '#0A0A0C' : '#FAF9F6';
+
     if (isDark) {
-      root.classList.add('dark')
-      root.style.colorScheme = 'dark'
-      localStorage.setItem('theme', 'dark')
+      root.classList.add('dark');
+      root.style.colorScheme = 'dark';
+      writeStoredTheme('dark');
     } else {
-      root.classList.remove('dark')
-      root.style.colorScheme = 'light'
-      localStorage.setItem('theme', 'light')
+      root.classList.remove('dark');
+      root.style.colorScheme = 'light';
+      writeStoredTheme('light');
     }
-  }, [isDark])
 
-  const toggleTheme = () => setIsDark(prev => !prev)
+    const metaThemeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', themeColor);
+    }
+  }, [isDark]);
 
-  return { isDark, toggleTheme }
+  const toggleTheme = () => setIsDark((prev) => !prev);
+
+  return { isDark, toggleTheme };
 }

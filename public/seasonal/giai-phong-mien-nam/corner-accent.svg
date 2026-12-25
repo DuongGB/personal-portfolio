@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" width="220" height="200" fill="none">
+  <!-- Minimalist flowing crimson ribbon & gold star -->
+  <path
+    d="M16 154C46 132 76 134 108 156C136 175 162 174 192 156L192 168C160 186 134 186 104 166C74 146 46 144 16 164Z"
+    fill="#B8323A"
+    fill-opacity="0.82"
+  />
+  <path d="M138 112L140.5 119L147.5 121.5L140.5 124L138 131L135.5 124L128.5 121.5L135.5 119Z" fill="#D4A64A" fill-opacity="0.8" />
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" fill="none">
+  <!-- Minimalist National Day 2/9: Crisp Vietnamese Flag + Flowing Crimson Ribbon -->
+  <!-- Flagpole & Waving Vietnamese Flag -->
+  <g transform="translate(248, 52)">
+    <line x1="0" y1="8" x2="18" y2="128" stroke="#C89F5D" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="-0.5" cy="5" r="3" fill="#E5B95C" />
+    <!-- Flat-vector red flag with gentle wave -->
+    <path
+      d="M4 12C34 5 64 17 104 10L116 74C76 81 46 69 14 76Z"
+      fill="#C62828"
+    />
+    <!-- Crisp golden 5-point star -->
+    <polygon
+      points="60,26 64.5,39 78.5,39.5 67.4,47.8 71.4,61 60,53.2 48.6,61 52.6,47.8 41.5,39.5 55.5,39"
+      fill="#F2C94C"
+    />
+  </g>
+
+  <!-- Flowing crimson ribbon below flag -->
+  <path
+    d="M196 186C232 164 268 166 306 190C338 210 368 208 400 190L400 203C366 221 334 222 300 201C264 178 232 177 196 197Z"
+    fill="#C62828"
+    fill-opacity="0.85"
+  />
+  <path d="M214 90L216.2 96.5L222.8 98.8L216.2 101L214 107.5L211.8 101L205.2 98.8L211.8 96.5Z" fill="#E5B95C" fill-opacity="0.85" />
+</svg>

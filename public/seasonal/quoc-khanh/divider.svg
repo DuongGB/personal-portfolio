@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 40" width="600" height="40" fill="none">
+  <!-- Minimalist National Day mini-flag bunting garland (matching reference sheet) -->
+  <path d="M24 8C160 24 440 24 576 8" stroke="#C89F5D" stroke-opacity="0.52" stroke-width="1.15" stroke-linecap="round" />
+  <!-- 5 crisp mini Vietnamese flags along the garland -->
+  <g transform="translate(152, 16)">
+    <rect x="-11" y="0" width="22" height="14" rx="1.2" fill="#C62828" />
+    <polygon points="0,3 1.1,6.1 4.4,6.2 1.8,8.1 2.7,11.2 0,9.4 -2.7,11.2 -1.8,8.1 -4.4,6.2 -1.1,6.1" fill="#F2C94C" />
+  </g>
+  <g transform="translate(226, 20)">
+    <rect x="-11" y="0" width="22" height="14" rx="1.2" fill="#C62828" />
+    <polygon points="0,3 1.1,6.1 4.4,6.2 1.8,8.1 2.7,11.2 0,9.4 -2.7,11.2 -1.8,8.1 -4.4,6.2 -1.1,6.1" fill="#F2C94C" />
+  </g>
+  <g transform="translate(300, 21)">
+    <rect x="-12" y="0" width="24" height="15" rx="1.2" fill="#C62828" />
+    <polygon points="0,3.2 1.2,6.5 4.7,6.6 1.9,8.7 2.9,12 0,10 -2.9,12 -1.9,8.7 -4.7,6.6 -1.2,6.5" fill="#F2C94C" />
+  </g>
+  <g transform="translate(374, 20)">
+    <rect x="-11" y="0" width="22" height="14" rx="1.2" fill="#C62828" />
+    <polygon points="0,3 1.1,6.1 4.4,6.2 1.8,8.1 2.7,11.2 0,9.4 -2.7,11.2 -1.8,8.1 -4.4,6.2 -1.1,6.1" fill="#F2C94C" />
+  </g>
+  <g transform="translate(448, 16)">
+    <rect x="-11" y="0" width="22" height="14" rx="1.2" fill="#C62828" />
+    <polygon points="0,3 1.1,6.1 4.4,6.2 1.8,8.1 2.7,11.2 0,9.4 -2.7,11.2 -1.8,8.1 -4.4,6.2 -1.1,6.1" fill="#F2C94C" />
+  </g>
+</svg>

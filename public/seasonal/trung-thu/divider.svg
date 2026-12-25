@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 40" width="600" height="40" fill="none">
+  <!-- Minimalist Mid-Autumn star garland (matching reference sheet) -->
+  <path d="M24 8C164 26 436 26 576 8" stroke="#C89F5D" stroke-opacity="0.5" stroke-width="1.15" stroke-linecap="round" />
+  <g fill="#E5A952" stroke="#364F6B" stroke-width="0.8" stroke-linejoin="round">
+    <polygon points="168,14 170,19.2 175.5,19.4 171.2,22.8 172.7,28 168,24.9 163.3,28 164.8,22.8 160.5,19.4 166,19.2" />
+    <polygon points="234,18 236,23.2 241.5,23.4 237.2,26.8 238.7,32 234,28.9 229.3,32 230.8,26.8 226.5,23.4 232,23.2" />
+    <polygon points="366,18 368,23.2 373.5,23.4 369.2,26.8 370.7,32 366,28.9 361.3,32 362.8,26.8 358.5,23.4 364,23.2" />
+    <polygon points="432,14 434,19.2 439.5,19.4 435.2,22.8 436.7,28 432,24.9 427.3,28 428.8,22.8 424.5,19.4 430,19.2" />
+  </g>
+  <!-- Center glowing full moon -->
+  <circle cx="300" cy="24" r="7.5" fill="#F2D07D" stroke="#C89F5D" stroke-width="1" />
+</svg>

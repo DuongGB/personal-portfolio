@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" width="220" height="200" fill="none">
+  <!-- Minimalist layered pine trees with gold star (matching reference sheet) -->
+  <!-- Main pine tree -->
+  <g transform="translate(88, 174)">
+    <rect x="-5" y="-12" width="10" height="16" rx="1.5" fill="#7C563E" />
+    <polygon points="0,-116 -44,-12 44,-12" fill="#46735B" />
+    <polygon points="0,-124 -36,-44 36,-44" fill="#518469" />
+    <polygon points="0,-130 -25,-76 25,-76" fill="#5F9679" />
+    <!-- Gold star topper -->
+    <polygon points="0,-142 2.4,-135.5 9,-135.2 3.8,-131.2 5.5,-124.8 0,-128.6 -5.5,-124.8 -3.8,-131.2 -9,-135.2 -2.4,-135.5" fill="#D9B15F" />
+  </g>
+  <!-- Smaller companion pine tree -->
+  <g transform="translate(142, 174) scale(0.62)">
+    <rect x="-5" y="-12" width="10" height="16" rx="1.5" fill="#7C563E" />
+    <polygon points="0,-108 -40,-12 40,-12" fill="#3D6650" />
+    <polygon points="0,-116 -32,-44 32,-44" fill="#4A7A62" />
+    <polygon points="0,-122 -22,-74 22,-74" fill="#5A8D73" />
+  </g>
+  <!-- Tiny snowflake -->
+  <g transform="translate(168, 84) scale(0.68)" stroke="#7EA3B5" stroke-opacity="0.72" stroke-width="1.5" stroke-linecap="round">
+    <line x1="0" y1="-12" x2="0" y2="12" />
+    <line x1="-10.4" y1="-6" x2="10.4" y2="6" />
+    <line x1="10.4" y1="-6" x2="-10.4" y2="6" />
+  </g>
+</svg>

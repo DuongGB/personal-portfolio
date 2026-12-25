@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 40" width="600" height="40" fill="none">
+  <!-- Minimalist Hung Kings curved dotted bronze garland -->
+  <path d="M24 10C160 28 440 28 576 10" stroke="#B67B3E" stroke-opacity="0.48" stroke-width="1.15" stroke-linecap="round" />
+  <circle cx="140" cy="18" r="2.2" fill="#9E4A2B" fill-opacity="0.72" />
+  <circle cx="220" cy="22" r="2.4" fill="#B67B3E" fill-opacity="0.82" />
+  <circle cx="380" cy="22" r="2.4" fill="#B67B3E" fill-opacity="0.82" />
+  <circle cx="460" cy="18" r="2.2" fill="#9E4A2B" fill-opacity="0.72" />
+  <!-- Center mini solar medallion -->
+  <g transform="translate(300, 23)">
+    <circle cx="0" cy="0" r="8" stroke="#9E4A2B" stroke-width="1.1" fill="#B67B3E" fill-opacity="0.14" />
+    <circle cx="0" cy="0" r="3.2" fill="#9E4A2B" fill-opacity="0.82" />
+  </g>
+</svg>
