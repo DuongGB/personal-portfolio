@@ -1,61 +1,74 @@
-import { ArrowUp, Mail } from "lucide-react";
-import { Link } from "react-scroll";
-import { useTranslation } from "react-i18next";
-import { EMAIL, NAV_LINKS } from "@/utils/data";
-import { Github as CustomGithub, Linkedin as CustomLinkedin } from "./icons/CustomSocials";
+import { ArrowUp, Mail } from 'lucide-react';
+import { Link } from 'react-scroll';
+import { useTranslation } from 'react-i18next';
+import { EMAIL, NAV_LINKS } from '@/utils/data';
+import { Github as CustomGithub, Linkedin as CustomLinkedin } from './icons/CustomSocials';
+import { useSeasonalTheme } from '@/seasonal/useSeasonalTheme';
+import { SeasonalEmblemIcon } from '@/seasonal/motifs';
 
 const SOCIALS = [
-  { icon: CustomGithub, href: "https://github.com/DuongGB", label: "GitHub" },
+  { icon: CustomGithub, href: 'https://github.com/DuongGB', label: 'GitHub' },
   {
     icon: CustomLinkedin,
-    href: "https://www.linkedin.com/in/d%C6%B0%C6%A1ng-nguy%E1%BB%85n-7528a736a/",
-    label: "LinkedIn",
+    href: 'https://www.linkedin.com/in/d%C6%B0%C6%A1ng-nguy%E1%BB%85n-7528a736a/',
+    label: 'LinkedIn',
   },
-  { icon: Mail, href: `mailto:${EMAIL}`, label: "Email" },
+  { icon: Mail, href: `mailto:${EMAIL}`, label: 'Email' },
 ];
 
 export default function Footer() {
   const { t } = useTranslation();
+  const { activeEvent } = useSeasonalTheme();
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-zinc-200/80 bg-zinc-950 text-white dark:border-white/5 py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center justify-between pb-10 border-b border-zinc-800">
-          
+    <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-14 text-[var(--ink-primary)]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center justify-between gap-8 border-b border-[var(--border-hairline)] pb-10 md:grid-cols-12">
           {/* Brand Info */}
-          <div className="md:col-span-4 space-y-2">
+          <div className="space-y-2.5 md:col-span-5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-teal-500 to-emerald-400 text-xs font-mono-tech font-bold text-zinc-950">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ink-primary)] font-mono-tech text-[11px] font-bold text-[var(--bg-canvas)]">
                 DN
-              </div>
-              <span className="text-base font-bold tracking-tight text-white">
-                Duong<span className="text-teal-400">.dev</span>
+              </span>
+              <span className="text-[15px] font-bold tracking-tight text-[var(--ink-primary)]">
+                Duong<span className="text-[var(--accent)]">.dev</span>
               </span>
             </div>
-            <p className="text-xs text-zinc-400 leading-relaxed max-w-sm">
-              {t("footer.roleDesc")}
+            <p className="max-w-sm text-xs leading-relaxed text-[var(--ink-secondary)]">
+              {t('footer.roleDesc')}
             </p>
+            {activeEvent && (
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1 text-[11px] font-medium text-[var(--ink-secondary)]">
+                <span className="text-[var(--accent)]">
+                  <SeasonalEmblemIcon eventId={activeEvent.id} className="h-3.5 w-3.5" />
+                </span>
+                <span>
+                  {t('seasonal.activeFooterNote', {
+                    event: t(`seasonal.events.${activeEvent.id}.name`),
+                  })}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Quick Nav Links */}
-          <div className="md:col-span-5 flex flex-wrap gap-x-5 gap-y-2">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 md:col-span-4">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.target}
                 to={link.target}
                 smooth
                 duration={450}
-                className="cursor-pointer text-xs font-mono-tech font-semibold text-zinc-400 hover:text-teal-300 transition-colors"
+                className="cursor-pointer py-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--accent)]"
               >
                 {t(`nav.${link.target}`)}
               </Link>
             ))}
           </div>
 
-          {/* Socials */}
-          <div className="md:col-span-3 flex items-center md:justify-end gap-2">
+          {/* Socials (44px touch targets) */}
+          <div className="flex items-center gap-2 md:col-span-3 md:justify-end">
             {SOCIALS.map((social) => (
               <a
                 key={social.label}
@@ -63,32 +76,29 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 text-zinc-400 transition hover:border-teal-500/40 hover:text-teal-300 active:scale-90"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95"
               >
                 <social.icon className="h-4 w-4" />
               </a>
             ))}
           </div>
-
         </div>
 
-        {/* Bottom Credits & Back to Top */}
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs font-mono-tech text-zinc-500">
-          <div>
-            {t("footer.copyright", { year: currentYear })}
-          </div>
+        {/* Bottom Copyright & Back to Top */}
+        <div className="mt-8 flex flex-col gap-4 font-mono-tech text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between">
+          <div>{t('footer.copyright', { year: currentYear })}</div>
 
           <Link to="home" smooth duration={500}>
             <button
-              aria-label={t("footer.backToTop")}
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900 px-4 py-1.5 text-xs text-zinc-400 transition hover:border-teal-500/40 hover:text-teal-300 active:scale-95"
+              type="button"
+              aria-label={t('footer.backToTop')}
+              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95"
             >
-              <span>{t("footer.backToTop")}</span>
+              <span>{t('footer.backToTop')}</span>
               <ArrowUp className="h-3.5 w-3.5" />
             </button>
           </Link>
         </div>
-
       </div>
     </footer>
   );
