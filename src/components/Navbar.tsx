@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
-import { Download, Menu, Moon, Sun, X, ArrowUpRight } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import { useScrollSpy } from "@/hooks/useScrollSpy";
-import { CV_URL, NAV_LINKS } from "@/utils/data";
-import { cn } from "@/utils";
-import LanguageSwitcher from "./LanguageSwitcher";
+import { useEffect, useState } from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
+import { motion } from 'framer-motion';
+import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useScrollSpy } from '@/hooks/useScrollSpy';
+import { CV_URL, NAV_LINKS } from '@/utils/data';
+import { cn } from '@/utils';
+import SeasonalSwitcher from '@/seasonal/SeasonalSwitcher';
+import LanguageSwitcher from './LanguageSwitcher';
 
 interface NavbarProps {
   isDark: boolean;
@@ -16,46 +19,43 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { t } = useTranslation();
   const sectionIds = NAV_LINKS.map((link) => link.target);
-  const activeSection = useScrollSpy(sectionIds, 90);
+  const activeSection = useScrollSpy(sectionIds, 96);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => setIsScrolled(window.scrollY > 18);
     handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 flex justify-center px-4 pt-3 sm:pt-4 pointer-events-none">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center sm:px-4 sm:pt-4">
       <nav
         aria-label="Main Navigation"
         className={cn(
-          "pointer-events-auto relative w-full max-w-5xl rounded-full transition-all duration-300",
-          "border border-zinc-200/80 dark:border-white/10",
-          "bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl",
+          'pointer-events-auto surface-glass relative w-full max-w-6xl transition-all duration-200',
+          'rounded-none border-x-0 border-t-0 px-4 py-2 sm:rounded-full sm:border sm:px-4 sm:py-2',
           isScrolled
-            ? "shadow-[0_12px_32px_-10px_rgba(0,0,0,0.12)] dark:shadow-[0_16px_36px_-12px_rgba(0,0,0,0.6)] py-1.5 px-3"
-            : "shadow-[0_8px_24px_-8px_rgba(0,0,0,0.06)] dark:shadow-[0_10px_25px_-10px_rgba(0,0,0,0.4)] py-2 px-3.5",
+            ? 'shadow-[0_10px_30px_-14px_rgba(20,20,22,0.14)] dark:shadow-[0_16px_36px_-16px_rgba(0,0,0,0.65)]'
+            : 'shadow-[0_2px_12px_-6px_rgba(20,20,22,0.06)] dark:shadow-none',
         )}
       >
-        <div className="flex items-center justify-between">
-          {/* Logo / Monogram */}
+        <div className="flex items-center justify-between gap-2">
+          {/* Brand Monogram + Wordmark */}
           <a
             href="#home"
-            className="group flex items-center gap-2.5 rounded-full p-1 transition-transform active:scale-95"
+            className="flex min-h-[44px] items-center gap-2.5 rounded-full pr-1 transition-transform active:scale-95 sm:min-h-0"
           >
-            <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-teal-600 to-emerald-400 text-xs font-mono-tech font-bold text-white shadow-sm ring-1 ring-white/20">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ink-primary)] text-[11px] font-mono-tech font-bold tracking-tight text-[var(--bg-canvas)]">
               DN
-            </div>
-            <div className="flex flex-col text-left">
-              <span className="text-sm font-bold tracking-tight text-zinc-900 dark:text-white">
-                Duong<span className="text-teal-600 dark:text-teal-400 font-extrabold">.dev</span>
-              </span>
-            </div>
+            </span>
+            <span className="text-[15px] font-bold tracking-tight text-[var(--ink-primary)]">
+              Duong<span className="text-[var(--accent)]">.dev</span>
+            </span>
           </a>
 
-          {/* Desktop Nav Items */}
-          <div className="hidden md:flex items-center gap-1 rounded-full bg-zinc-100/70 p-1 dark:bg-zinc-800/60 border border-zinc-200/40 dark:border-white/5">
+          {/* Desktop Navigation Links */}
+          <div className="hidden items-center gap-0.5 lg:flex">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.target;
               return (
@@ -63,89 +63,153 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
                   key={link.target}
                   href={`#${link.target}`}
                   className={cn(
-                    "relative rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200",
+                    'relative rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors',
                     isActive
-                      ? "bg-white text-teal-700 shadow-sm dark:bg-zinc-950 dark:text-teal-300 ring-1 ring-black/5 dark:ring-white/10"
-                      : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-zinc-700/40",
+                      ? 'text-[var(--ink-primary)] font-semibold'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]',
                   )}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 440, damping: 34 }}
+                      className="absolute inset-0 -z-10 rounded-full bg-[var(--bg-subtle)] ring-1 ring-[var(--border-hairline)]"
+                    />
+                  )}
                   {t(`nav.${link.target}`)}
                 </a>
               );
             })}
           </div>
 
-          {/* Action Hub */}
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher />
+          {/* Desktop Utility Controls */}
+          <div className="hidden items-center gap-2 lg:flex">
+            <SeasonalSwitcher />
+            <LanguageSwitcher size="compact" />
 
-            {/* Theme Toggle Button */}
             <button
+              type="button"
               onClick={toggleTheme}
-              aria-label={t("nav.toggleTheme")}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200/80 bg-zinc-100/80 text-zinc-700 transition hover:border-teal-500/40 hover:text-teal-600 active:scale-90 dark:border-zinc-800 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:border-teal-400/40 dark:hover:text-teal-300"
+              aria-label={t('nav.toggleTheme')}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95"
             >
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
-            {/* CV Button-in-Button */}
             <a
               href={CV_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group hidden sm:inline-flex items-center gap-2 rounded-full bg-zinc-900 pl-3.5 pr-1.5 py-1.5 text-xs font-bold text-white transition hover:bg-teal-700 active:scale-95 dark:bg-white dark:text-zinc-950 dark:hover:bg-teal-300"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--ink-primary)] px-4 text-xs font-semibold text-[var(--bg-canvas)] transition hover:opacity-90 active:scale-[0.97]"
             >
-              <span>{t("nav.downloadCv")}</span>
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-white transition-transform group-hover:rotate-45 dark:bg-zinc-900/15 dark:text-zinc-950">
-                <ArrowUpRight className="h-3 w-3" />
-              </span>
+              <span>{t('nav.downloadCv')}</span>
             </a>
+          </div>
 
-            {/* Mobile Hamburger Button */}
-            <button
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? t("nav.closeMenu") : t("nav.openMenu")}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200/80 bg-zinc-100/80 text-zinc-700 transition active:scale-90 dark:border-zinc-800 dark:bg-zinc-800/80 dark:text-zinc-300 md:hidden"
-            >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
+          {/* Mobile & Tablet Compact Top Bar (strictly Brand + 44px Seasonal + 44px Menu for 320px safety) */}
+          <div className="flex items-center gap-1.5 lg:hidden">
+            <SeasonalSwitcher compact />
+
+            <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
+              <Dialog.Trigger asChild>
+                <button
+                  type="button"
+                  aria-label={mobileOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-primary)] transition hover:border-[var(--border-strong)] active:scale-95"
+                >
+                  {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </button>
+              </Dialog.Trigger>
+
+              <Dialog.Portal>
+                <Dialog.Overlay className="fixed inset-0 z-[120] bg-black/35 backdrop-blur-[2px]" />
+                <Dialog.Content
+                  className="fixed inset-x-0 bottom-0 z-[130] flex max-h-[86dvh] flex-col overflow-hidden rounded-t-[24px] border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-2xl focus:outline-none"
+                  style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
+                >
+                  {/* Grab handle */}
+                  <div className="flex justify-center pt-2.5 pb-1" aria-hidden="true">
+                    <span className="h-1 w-10 rounded-full bg-[var(--border-strong)]" />
+                  </div>
+
+                  {/* Sheet Header */}
+                  <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-3.5">
+                    <Dialog.Title className="text-sm font-bold tracking-tight text-[var(--ink-primary)]">
+                      Duong<span className="text-[var(--accent)]">.dev</span>
+                    </Dialog.Title>
+                    <Dialog.Description className="sr-only">
+                      Main navigation, language, and appearance controls
+                    </Dialog.Description>
+                    <Dialog.Close asChild>
+                      <button
+                        type="button"
+                        aria-label={t('nav.closeMenu')}
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)] active:scale-95"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </Dialog.Close>
+                  </div>
+
+                  <div className="overflow-y-auto px-5 py-4 space-y-5">
+                    {/* Appearance & Language 44px Controls */}
+                    <div className="space-y-2.5">
+                      <LanguageSwitcher size="full" />
+
+                      <button
+                        type="button"
+                        onClick={toggleTheme}
+                        className="flex h-11 w-full items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 text-xs font-semibold text-[var(--ink-primary)] transition active:scale-[0.99]"
+                      >
+                        <span>{t('nav.toggleTheme')}</span>
+                        <span className="flex items-center gap-1.5 text-[var(--accent)]">
+                          {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                          <span>{isDark ? 'Dark' : 'Light'}</span>
+                        </span>
+                      </button>
+                    </div>
+
+                    {/* Nav Links (>= 44px touch targets) */}
+                    <div className="space-y-1">
+                      {NAV_LINKS.map((link) => {
+                        const isActive = activeSection === link.target;
+                        return (
+                          <a
+                            key={link.target}
+                            href={`#${link.target}`}
+                            onClick={() => setMobileOpen(false)}
+                            className={cn(
+                              'flex min-h-[44px] items-center justify-between rounded-xl px-4 text-sm font-semibold transition active:scale-[0.99]',
+                              isActive
+                                ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                                : 'text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]',
+                            )}
+                          >
+                            <span>{t(`nav.${link.target}`)}</span>
+                            {isActive && (
+                              <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+                            )}
+                          </a>
+                        );
+                      })}
+                    </div>
+
+                    {/* Full-width Primary Download CV Action */}
+                    <a
+                      href={CV_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-on)] transition hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+                    >
+                      <Download className="h-4 w-4" />
+                      <span>{t('nav.downloadCv')}</span>
+                    </a>
+                  </div>
+                </Dialog.Content>
+              </Dialog.Portal>
+            </Dialog.Root>
           </div>
         </div>
-
-        {/* Mobile Dropdown Panel */}
-        {mobileOpen && (
-          <div className="mt-3 rounded-2xl border border-zinc-200/60 bg-white/95 p-3 shadow-xl backdrop-blur-2xl dark:border-zinc-800/60 dark:bg-zinc-900/95 md:hidden">
-            <div className="flex flex-col gap-1">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.target}
-                  href={`#${link.target}`}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    "flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98]",
-                    activeSection === link.target
-                      ? "bg-teal-500/10 text-teal-700 dark:bg-teal-400/10 dark:text-teal-300 font-bold"
-                      : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/60",
-                  )}
-                >
-                  <span>{t(`nav.${link.target}`)}</span>
-                  {activeSection === link.target && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
-                  )}
-                </a>
-              ))}
-              <a
-                href={CV_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-md active:scale-95"
-              >
-                <Download className="h-4 w-4" />
-                <span>{t("nav.downloadCv")}</span>
-              </a>
-            </div>
-          </div>
-        )}
       </nav>
     </header>
   );
