@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 40" width="600" height="40" fill="none">
+  <!-- Minimalist Reunification curved gold-star garland -->
+  <path d="M24 10C160 28 440 28 576 10" stroke="#C89F5D" stroke-opacity="0.45" stroke-width="1.15" stroke-linecap="round" />
+  <circle cx="150" cy="18" r="2" fill="#B8323A" fill-opacity="0.7" />
+  <circle cx="228" cy="22" r="2" fill="#D4A64A" fill-opacity="0.8" />
+  <circle cx="372" cy="22" r="2" fill="#D4A64A" fill-opacity="0.8" />
+  <circle cx="450" cy="18" r="2" fill="#B8323A" fill-opacity="0.7" />
+  <!-- Center 5-point gold star -->
+  <polygon
+    points="300,15 302.2,21.2 308.8,21.5 303.6,25.5 305.4,31.8 300,28.1 294.6,31.8 296.4,25.5 291.2,21.5 297.8,21.2"
+    fill="#D4A64A"
+    fill-opacity="0.88"
+  />
+</svg>

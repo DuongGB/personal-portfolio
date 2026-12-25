@@ -4,6 +4,7 @@ import { EMAIL, NAV_LINKS } from '@/utils/data';
 import { Github as CustomGithub, Linkedin as CustomLinkedin } from './icons/CustomSocials';
 import { useSeasonalTheme } from '@/seasonal/useSeasonalTheme';
 import { SeasonalEmblemIcon } from '@/seasonal/motifs';
+import { SEASONAL_THEME_ASSETS } from '@/seasonal/themeAssets';
 
 const SOCIALS = [
   { icon: CustomGithub, href: 'https://github.com/DuongGB', label: 'GitHub' },
@@ -21,7 +22,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/75 py-14 text-[var(--ink-primary)] backdrop-blur-sm">
+    <footer className="relative z-10 overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 py-14 text-[var(--ink-primary)] backdrop-blur-sm">
       {activeEvent && (
         <>
           {/* Matching top festive hairline thread */}
@@ -33,13 +34,17 @@ export default function Footer() {
                 'linear-gradient(90deg, transparent 5%, var(--accent) 30%, var(--season-secondary) 50%, var(--accent) 70%, transparent 95%)',
             }}
           />
-          {/* Subtle decorative corner watermark in Footer */}
-          <div
+          {/* Subtle lazy-loaded cultural corner illustration in Footer */}
+          <img
+            src={SEASONAL_THEME_ASSETS[activeEvent.id].footerAccent.src}
+            alt=""
+            width={SEASONAL_THEME_ASSETS[activeEvent.id].footerAccent.width}
+            height={SEASONAL_THEME_ASSETS[activeEvent.id].footerAccent.height}
+            loading="lazy"
+            decoding="async"
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-6 right-6 opacity-[0.08] text-[var(--accent)]"
-          >
-            <SeasonalEmblemIcon eventId={activeEvent.id} className="h-32 w-32" />
-          </div>
+            className={`pointer-events-none absolute h-auto object-contain select-none ${SEASONAL_THEME_ASSETS[activeEvent.id].footerAccent.className}`}
+          />
         </>
       )}
 

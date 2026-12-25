@@ -8,7 +8,11 @@ import { CV_URL, NAV_LINKS } from '@/utils/data';
 import { cn } from '@/utils';
 import SeasonalSwitcher from '@/seasonal/SeasonalSwitcher';
 import { useSeasonalTheme } from '@/seasonal/useSeasonalTheme';
-import { SeasonalEmblemIcon, SeasonalNavbarAccent } from '@/seasonal/motifs';
+import {
+  SeasonalBrandAccessory,
+  SeasonalEmblemIcon,
+  SeasonalNavbarAccent,
+} from '@/seasonal/motifs';
 import LanguageSwitcher from './LanguageSwitcher';
 
 const SECTION_IDS = NAV_LINKS.map((link) => link.target);
@@ -22,7 +26,7 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { t } = useTranslation();
-  const { activeEvent } = useSeasonalTheme();
+  const { activeEvent, motionPaused } = useSeasonalTheme();
   const activeSection = useScrollSpy(SECTION_IDS, 96);
 
   useEffect(() => {
@@ -33,7 +37,12 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
   }, []);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center sm:px-4 sm:pt-4">
+    <header
+      className={cn(
+        'pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center sm:px-4 transition-[padding] duration-200',
+        activeEvent?.id === 'giang-sinh' ? 'pt-5 sm:pt-7' : 'sm:pt-4',
+      )}
+    >
       <nav
         aria-label="Main Navigation"
         className={cn(
@@ -44,8 +53,10 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
             : 'shadow-[0_2px_12px_-6px_rgba(20,20,22,0.06)] dark:shadow-none',
         )}
       >
-        {/* Festive hairline garland & subtle seasonal wash inside frosted Navbar */}
-        {activeEvent && <SeasonalNavbarAccent eventId={activeEvent.id} />}
+        {/* Festive hairline garland, sleigh/blossom decor & subtle seasonal wash */}
+        {activeEvent && (
+          <SeasonalNavbarAccent eventId={activeEvent.id} motionPaused={motionPaused} />
+        )}
 
         <div className="relative z-10 flex items-center justify-between gap-2">
           {/* Brand Monogram + Wordmark */}
@@ -55,14 +66,7 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
           >
             <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ink-primary)] text-[11px] font-mono-tech font-bold tracking-tight text-[var(--bg-canvas)]">
               DN
-              {activeEvent && (
-                <span
-                  aria-hidden="true"
-                  className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--accent)] text-white ring-2 ring-[var(--bg-surface)]"
-                >
-                  <SeasonalEmblemIcon eventId={activeEvent.id} className="h-2.5 w-2.5" monochrome />
-                </span>
-              )}
+              {activeEvent && <SeasonalBrandAccessory eventId={activeEvent.id} />}
             </span>
             <span className="text-[15px] font-bold tracking-tight text-[var(--ink-primary)]">
               Duong<span className="text-[var(--accent)]">.dev</span>

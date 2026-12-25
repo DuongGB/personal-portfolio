@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import { useTheme } from '@/hooks/useTheme';
 import { SeasonalProvider } from '@/seasonal/SeasonalContext';
 import GlobalSeasonalBackdrop from '@/seasonal/GlobalSeasonalBackdrop';
+import SeasonalDivider from '@/seasonal/SeasonalDivider';
 
 const About = lazy(() => import('@/components/About'));
 const Skills = lazy(() => import('@/components/Skills'));
@@ -50,18 +51,21 @@ export default function App() {
           <Suspense fallback={<SectionLoader />}>
             <About />
           </Suspense>
+          <SeasonalDivider />
           <Suspense fallback={<SectionLoader />}>
             <Skills />
           </Suspense>
           <Suspense fallback={<SectionLoader />}>
             <Projects />
           </Suspense>
+          <SeasonalDivider />
           <Suspense fallback={<SectionLoader />}>
             <Experience />
           </Suspense>
           <Suspense fallback={<SectionLoader />}>
             <ServicesSection />
           </Suspense>
+          <SeasonalDivider />
           <Suspense fallback={<SectionLoader />}>
             <Contact />
           </Suspense>

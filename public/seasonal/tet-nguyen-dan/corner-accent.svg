@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" width="220" height="200" fill="none">
+  <!-- Minimalist Hoa Mai branch + subtle small red lantern -->
+  <path d="M18 184C54 156 96 138 152 128" stroke="#6E473B" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M72 152C86 132 104 118 124 110" stroke="#6E473B" stroke-width="1.6" stroke-linecap="round" />
+  <g transform="translate(76, 146) scale(0.85)">
+    <circle cx="0" cy="-9" r="6.2" fill="#F2C94C" />
+    <circle cx="8.4" cy="-2.8" r="6.2" fill="#E5B339" />
+    <circle cx="5.2" cy="7.1" r="6.2" fill="#F2C94C" />
+    <circle cx="-5.2" cy="7.1" r="6.2" fill="#E5B339" />
+    <circle cx="-8.4" cy="-2.8" r="6.2" fill="#F2C94C" />
+    <circle cx="0" cy="0" r="2.8" fill="#B55D1E" />
+  </g>
+  <g transform="translate(126, 112) scale(0.68)">
+    <circle cx="0" cy="-9" r="6.2" fill="#F29CB0" />
+    <circle cx="8.4" cy="-2.8" r="6.2" fill="#E97C97" />
+    <circle cx="5.2" cy="7.1" r="6.2" fill="#F29CB0" />
+    <circle cx="-5.2" cy="7.1" r="6.2" fill="#E97C97" />
+    <circle cx="-8.4" cy="-2.8" r="6.2" fill="#F29CB0" />
+    <circle cx="0" cy="0" r="2.6" fill="#F2C94C" />
+  </g>
+  <!-- Small lantern -->
+  <g transform="translate(154, 134)">
+    <line x1="0" y1="-6" x2="0" y2="6" stroke="#C89F5D" stroke-width="1.1" />
+    <rect x="-5" y="5" width="10" height="2.6" rx="1" fill="#C89F5D" />
+    <ellipse cx="0" cy="18" rx="10" ry="11.5" fill="#C83E4D" />
+    <rect x="-4.5" y="29" width="9" height="2.4" rx="1" fill="#C89F5D" />
+    <line x1="0" y1="31.5" x2="0" y2="41" stroke="#C83E4D" stroke-width="1.2" stroke-linecap="round" />
+  </g>
+</svg>

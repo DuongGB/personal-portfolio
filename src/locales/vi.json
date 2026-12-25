@@ -117,6 +117,7 @@
     "titleAccent": "xây dựng",
     "description": "Một bộ sưu tập các ứng dụng thực tế mà tôi đã thiết kế và phát triển từ đầu.",
     "all": "Tất cả dự án",
+    "moreFeatures": "+{{count}} khác",
     "filterBackend": "Spring Boot & Backend",
     "filterAI": "Tích hợp AI",
     "filterRealtime": "Realtime & Nhắn tin",

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" fill="none">
+  <!-- Minimalist Flat-Vector Hoa Đào (Peach Blossom) & Hoa Mai Branch + Red Lantern & Lì Xì -->
+  <!-- Delicate dark-umber ink branches -->
+  <path d="M416 14C368 42 326 78 284 124C258 152 232 174 202 188" stroke="#6E473B" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M342 62C312 48 284 46 254 56" stroke="#6E473B" stroke-width="1.9" stroke-linecap="round" />
+  <path d="M312 94C334 114 352 138 364 166" stroke="#6E473B" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M266 142C242 136 220 138 202 146" stroke="#6E473B" stroke-width="1.6" stroke-linecap="round" />
+
+  <!-- Small sage buds / leaves -->
+  <path d="M322 54C316 44 306 44 302 52C310 56 318 56 322 54Z" fill="#6D8B74" opacity="0.72" />
+  <path d="M244 158C236 164 236 174 244 178C248 170 248 164 244 158Z" fill="#6D8B74" opacity="0.68" />
+
+  <!-- Hanging Small Red Lantern (Đèn lồng đỏ tối giản) -->
+  <g transform="translate(348, 126)">
+    <line x1="0" y1="-16" x2="0" y2="10" stroke="#C89F5D" stroke-width="1.3" />
+    <rect x="-7" y="9" width="14" height="3.5" rx="1.2" fill="#C89F5D" />
+    <ellipse cx="0" cy="28" rx="16" ry="18" fill="#C83E4D" />
+    <ellipse cx="0" cy="28" rx="9" ry="18" stroke="#F6D58E" stroke-opacity="0.52" stroke-width="1" />
+    <rect x="-6.5" y="45" width="13" height="3.2" rx="1.2" fill="#C89F5D" />
+    <line x1="0" y1="48" x2="0" y2="66" stroke="#C83E4D" stroke-width="1.5" stroke-linecap="round" />
+    <circle cx="0" cy="54" r="2.2" fill="#E5B95C" />
+  </g>
+
+  <!-- Small Hanging Lucky Envelope (Bao lì xì tối giản) -->
+  <g transform="translate(284, 146) rotate(7)">
+    <line x1="0" y1="-14" x2="0" y2="6" stroke="#C89F5D" stroke-width="1.1" />
+    <rect x="-11" y="6" width="22" height="32" rx="3" fill="#C83E4D" />
+    <path d="M-11 14C-4 19 4 19 11 14" stroke="#F6D58E" stroke-width="1" />
+    <circle cx="0" cy="23" r="4.5" fill="#E5B95C" />
+  </g>
+
+  <!-- Pink Peach Blossoms (Hoa Đào) -->
+  <g transform="translate(358, 48)">
+    <circle cx="0" cy="-9" r="6.5" fill="#F29CB0" />
+    <circle cx="8.6" cy="-2.8" r="6.5" fill="#E97C97" />
+    <circle cx="5.3" cy="7.3" r="6.5" fill="#F29CB0" />
+    <circle cx="-5.3" cy="7.3" r="6.5" fill="#E97C97" />
+    <circle cx="-8.6" cy="-2.8" r="6.5" fill="#F29CB0" />
+    <circle cx="0" cy="0" r="3" fill="#F2C94C" />
+  </g>
+
+  <g transform="translate(264, 56) scale(0.84)">
+    <circle cx="0" cy="-9" r="6.5" fill="#F29CB0" />
+    <circle cx="8.6" cy="-2.8" r="6.5" fill="#E97C97" />
+    <circle cx="5.3" cy="7.3" r="6.5" fill="#F29CB0" />
+    <circle cx="-5.3" cy="7.3" r="6.5" fill="#E97C97" />
+    <circle cx="-8.6" cy="-2.8" r="6.5" fill="#F29CB0" />
+    <circle cx="0" cy="0" r="3" fill="#F2C94C" />
+  </g>
+
+  <g transform="translate(216, 178) scale(0.78)">
+    <circle cx="0" cy="-9" r="6.5" fill="#F5B2C1" />
+    <circle cx="8.6" cy="-2.8" r="6.5" fill="#EC8CA3" />
+    <circle cx="5.3" cy="7.3" r="6.5" fill="#F5B2C1" />
+    <circle cx="-5.3" cy="7.3" r="6.5" fill="#EC8CA3" />
+    <circle cx="-8.6" cy="-2.8" r="6.5" fill="#F5B2C1" />
+    <circle cx="0" cy="0" r="2.8" fill="#F2C94C" />
+  </g>
+
+  <!-- Yellow Apricot Blossoms (Hoa Mai) -->
+  <g transform="translate(306, 98) scale(0.96)">
+    <circle cx="0" cy="-9" r="6.5" fill="#F2C94C" />
+    <circle cx="8.6" cy="-2.8" r="6.5" fill="#E5B339" />
+    <circle cx="5.3" cy="7.3" r="6.5" fill="#F2C94C" />
+    <circle cx="-5.3" cy="7.3" r="6.5" fill="#E5B339" />
+    <circle cx="-8.6" cy="-2.8" r="6.5" fill="#F2C94C" />
+    <circle cx="0" cy="0" r="3" fill="#B55D1E" />
+  </g>
+
+  <g transform="translate(384, 96) scale(0.72)">
+    <circle cx="0" cy="-9" r="6.5" fill="#F2C94C" />
+    <circle cx="8.6" cy="-2.8" r="6.5" fill="#E5B339" />
+    <circle cx="5.3" cy="7.3" r="6.5" fill="#F2C94C" />
+    <circle cx="-5.3" cy="7.3" r="6.5" fill="#E5B339" />
+    <circle cx="-8.6" cy="-2.8" r="6.5" fill="#F2C94C" />
+    <circle cx="0" cy="0" r="3" fill="#B55D1E" />
+  </g>
+
+  <!-- Floating tiny buds -->
+  <circle cx="242" cy="96" r="3" fill="#F2C94C" opacity="0.85" />
+  <circle cx="204" cy="144" r="3.2" fill="#E97C97" opacity="0.82" />
+</svg>

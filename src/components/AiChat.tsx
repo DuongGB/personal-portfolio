@@ -172,11 +172,10 @@ const MessageBubble = React.memo(
         )}
 
         <div
-          className={`max-w-[84%] overflow-hidden break-words px-4 py-3 text-[13.5px] leading-relaxed ${
-            isUser
+          className={`max-w-[84%] overflow-hidden break-words px-4 py-3 text-[13.5px] leading-relaxed ${isUser
               ? 'rounded-[18px] rounded-br-[6px] bg-[var(--accent)] font-medium text-[var(--accent-on)] shadow-xs'
               : 'rounded-[18px] rounded-tl-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[0_1px_3px_rgba(20,20,22,0.04)]'
-          }`}
+            }`}
         >
           {isUser ? msg.text : parseMarkdown(msg.text)}
         </div>
@@ -526,11 +525,10 @@ export default function AiChat() {
         aria-hidden={isOpen}
         aria-label="Open AI chat assistant"
         style={{ bottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
-        className={`group fixed right-4 z-[90] inline-flex h-13 items-center gap-2.5 rounded-full bg-[var(--accent)] pl-4 pr-4.5 text-sm font-semibold text-[var(--accent-on)] shadow-[0_14px_32px_-8px_rgba(20,20,22,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] active:scale-95 sm:right-6 ${
-          activeEvent
+        className={`group fixed right-4 z-[90] inline-flex h-13 items-center gap-2.5 rounded-full bg-[var(--accent)] pl-4 pr-4.5 text-sm font-semibold text-[var(--accent-on)] shadow-[0_14px_32px_-8px_rgba(20,20,22,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] active:scale-95 sm:right-6 ${activeEvent
             ? 'ring-2 ring-[var(--season-secondary)]/45 ring-offset-2 ring-offset-[var(--bg-canvas)]'
             : ''
-        } ${isOpen ? 'pointer-events-none scale-90 opacity-0' : 'scale-100 opacity-100'}`}
+          } ${isOpen ? 'pointer-events-none scale-90 opacity-0' : 'scale-100 opacity-100'}`}
       >
         <span className="relative flex items-center justify-center">
           <MessageSquare className="h-4.5 w-4.5" strokeWidth={2} />

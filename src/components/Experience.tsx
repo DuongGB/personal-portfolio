@@ -14,7 +14,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/55 py-20 sm:py-28 backdrop-blur-[1px]"
+      className="relative border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/85 py-20 sm:py-28 backdrop-blur-xs"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">

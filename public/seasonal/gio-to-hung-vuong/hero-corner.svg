@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" fill="none">
+  <!-- Minimalist Đông Sơn Bronze Drum Medallion & Terracotta Lạc Bird (Hung Kings reference style) -->
+  <defs>
+    <g id="hk-ray">
+      <polygon points="0,-40 4,-14 -4,-14" fill="#9E4A2B" fill-opacity="0.85" />
+    </g>
+    <g id="hk-triangle">
+      <polygon points="0,-96 5,-82 -5,-82" stroke="#9E4A2B" stroke-width="1.1" fill="none" />
+    </g>
+    <g id="hk-bird-ring">
+      <path d="M-12,-66 L-4,-67 L0,-71 L2,-66.5 L10,-65 L3,-63 L1,-59 L-1,-64 Z" fill="#9E4A2B" fill-opacity="0.82" />
+    </g>
+  </defs>
+
+  <g transform="translate(292, 134)">
+    <!-- Outer geometric sawtooth border -->
+    <circle cx="0" cy="0" r="102" stroke="#9E4A2B" stroke-width="1.6" stroke-opacity="0.82" />
+    <circle cx="0" cy="0" r="80" stroke="#B67B3E" stroke-width="1.2" stroke-opacity="0.72" />
+    <circle cx="0" cy="0" r="52" stroke="#9E4A2B" stroke-width="1.2" stroke-opacity="0.78" />
+    <circle cx="0" cy="0" r="46" stroke="#B67B3E" stroke-width="0.9" stroke-dasharray="2.5 3" stroke-opacity="0.7" />
+    <circle cx="0" cy="0" r="14" fill="#B67B3E" fill-opacity="0.22" stroke="#9E4A2B" stroke-width="1.3" />
+
+    <!-- Outer triangle ring -->
+    <g opacity="0.72">
+      <use href="#hk-triangle" transform="rotate(0)" />
+      <use href="#hk-triangle" transform="rotate(20)" />
+      <use href="#hk-triangle" transform="rotate(40)" />
+      <use href="#hk-triangle" transform="rotate(60)" />
+      <use href="#hk-triangle" transform="rotate(80)" />
+      <use href="#hk-triangle" transform="rotate(100)" />
+      <use href="#hk-triangle" transform="rotate(120)" />
+      <use href="#hk-triangle" transform="rotate(140)" />
+      <use href="#hk-triangle" transform="rotate(160)" />
+      <use href="#hk-triangle" transform="rotate(180)" />
+      <use href="#hk-triangle" transform="rotate(200)" />
+      <use href="#hk-triangle" transform="rotate(220)" />
+      <use href="#hk-triangle" transform="rotate(240)" />
+      <use href="#hk-triangle" transform="rotate(260)" />
+      <use href="#hk-triangle" transform="rotate(280)" />
+      <use href="#hk-triangle" transform="rotate(300)" />
+      <use href="#hk-triangle" transform="rotate(320)" />
+      <use href="#hk-triangle" transform="rotate(340)" />
+    </g>
+
+    <!-- 8 minimalist Lac birds in inner ring -->
+    <g>
+      <use href="#hk-bird-ring" transform="rotate(0)" />
+      <use href="#hk-bird-ring" transform="rotate(45)" />
+      <use href="#hk-bird-ring" transform="rotate(90)" />
+      <use href="#hk-bird-ring" transform="rotate(135)" />
+      <use href="#hk-bird-ring" transform="rotate(180)" />
+      <use href="#hk-bird-ring" transform="rotate(225)" />
+      <use href="#hk-bird-ring" transform="rotate(270)" />
+      <use href="#hk-bird-ring" transform="rotate(315)" />
+    </g>
+
+    <!-- 12-ray central sun star -->
+    <g>
+      <use href="#hk-ray" transform="rotate(0)" />
+      <use href="#hk-ray" transform="rotate(30)" />
+      <use href="#hk-ray" transform="rotate(60)" />
+      <use href="#hk-ray" transform="rotate(90)" />
+      <use href="#hk-ray" transform="rotate(120)" />
+      <use href="#hk-ray" transform="rotate(150)" />
+      <use href="#hk-ray" transform="rotate(180)" />
+      <use href="#hk-ray" transform="rotate(210)" />
+      <use href="#hk-ray" transform="rotate(240)" />
+      <use href="#hk-ray" transform="rotate(270)" />
+      <use href="#hk-ray" transform="rotate(300)" />
+      <use href="#hk-ray" transform="rotate(330)" />
+    </g>
+    <circle cx="0" cy="0" r="7" fill="#9E4A2B" fill-opacity="0.72" />
+  </g>
+
+  <!-- Crisp flying Lac Bird silhouette accent (as in Hung Kings reference) -->
+  <path
+    d="M150 64C162 60 174 58 184 52C178 62 174 68 168 74C178 74 188 76 196 82C184 82 174 82 164 80C156 86 146 92 134 94C144 84 150 76 150 64Z"
+    fill="#9E4A2B"
+    fill-opacity="0.82"
+  />
+</svg>

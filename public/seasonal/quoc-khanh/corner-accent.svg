@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" width="220" height="200" fill="none">
+  <!-- Minimalist small Vietnamese flag + crimson ribbon -->
+  <g transform="translate(48, 86)">
+    <line x1="0" y1="6" x2="8" y2="86" stroke="#C89F5D" stroke-width="1.8" stroke-linecap="round" />
+    <circle cx="0" cy="4" r="2.2" fill="#E5B95C" />
+    <path d="M2 10C22 6 42 14 68 10L74 50C48 54 28 46 8 50Z" fill="#C62828" />
+    <polygon
+      points="38,20 40.8,28.2 49.5,28.5 42.6,33.6 45,41.8 38,37 31,41.8 33.4,33.6 26.5,28.5 35.2,28.2"
+      fill="#F2C94C"
+    />
+  </g>
+  <path
+    d="M116 154C138 142 160 144 182 158C190 163 198 164 206 162L206 170C196 173 187 171 178 165C158 152 138 151 116 162Z"
+    fill="#C62828"
+    fill-opacity="0.78"
+  />
+</svg>

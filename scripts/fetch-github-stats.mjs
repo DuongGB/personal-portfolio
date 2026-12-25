@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 const STATS_FILE = path.resolve(__dirname, '../src/data/githubStats.json');
 
 const USERNAME = 'DuongGB';
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN || process.env.VITE_GITHUB_TOKEN || '';
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
 
 const BYTES_PER_LINE = {
   Java: 38,

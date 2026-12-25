@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 40" width="600" height="40" fill="none">
+  <!-- Minimalist Lunar New Year hanging lantern garland (matching reference sheet) -->
+  <path d="M24 8C164 26 436 26 576 8" stroke="#C89F5D" stroke-opacity="0.48" stroke-width="1.15" stroke-linecap="round" />
+  <!-- 5 delicate mini red lanterns along the arc -->
+  <g transform="translate(148, 17)">
+    <rect x="-3" y="0" width="6" height="1.8" rx="0.8" fill="#C89F5D" />
+    <ellipse cx="0" cy="7.5" rx="5.5" ry="6.2" fill="#C83E4D" />
+    <line x1="0" y1="13.8" x2="0" y2="18.5" stroke="#C83E4D" stroke-width="1" stroke-linecap="round" />
+  </g>
+  <g transform="translate(224, 21)">
+    <rect x="-3" y="0" width="6" height="1.8" rx="0.8" fill="#C89F5D" />
+    <ellipse cx="0" cy="7.5" rx="5.5" ry="6.2" fill="#C83E4D" />
+    <line x1="0" y1="13.8" x2="0" y2="18.5" stroke="#C83E4D" stroke-width="1" stroke-linecap="round" />
+  </g>
+  <!-- Center apricot blossom -->
+  <g transform="translate(300, 23)">
+    <circle cx="0" cy="-5.2" r="3.6" fill="#F2C94C" />
+    <circle cx="5" cy="-1.6" r="3.6" fill="#E5B339" />
+    <circle cx="3.1" cy="4.2" r="3.6" fill="#F2C94C" />
+    <circle cx="-3.1" cy="4.2" r="3.6" fill="#E5B339" />
+    <circle cx="-5" cy="-1.6" r="3.6" fill="#F2C94C" />
+    <circle cx="0" cy="0" r="1.9" fill="#C83E4D" />
+  </g>
+  <g transform="translate(376, 21)">
+    <rect x="-3" y="0" width="6" height="1.8" rx="0.8" fill="#C89F5D" />
+    <ellipse cx="0" cy="7.5" rx="5.5" ry="6.2" fill="#C83E4D" />
+    <line x1="0" y1="13.8" x2="0" y2="18.5" stroke="#C83E4D" stroke-width="1" stroke-linecap="round" />
+  </g>
+  <g transform="translate(452, 17)">
+    <rect x="-3" y="0" width="6" height="1.8" rx="0.8" fill="#C89F5D" />
+    <ellipse cx="0" cy="7.5" rx="5.5" ry="6.2" fill="#C83E4D" />
+    <line x1="0" y1="13.8" x2="0" y2="18.5" stroke="#C83E4D" stroke-width="1" stroke-linecap="round" />
+  </g>
+</svg>

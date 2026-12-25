@@ -117,6 +117,7 @@
     "titleAccent": "Built",
     "description": "A showcase of real-world applications I've designed and engineered from scratch.",
     "all": "All Projects",
+    "moreFeatures": "+{{count}} more",
     "filterBackend": "Spring Boot & Backend",
     "filterAI": "AI Integrations",
     "filterRealtime": "Realtime & Messaging",

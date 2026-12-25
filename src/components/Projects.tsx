@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import {
   ArrowUpRight,
+  CheckCircle2,
   Download,
   ExternalLink,
   Mail,
@@ -108,8 +109,8 @@ export default function Projects() {
           })}
         </div>
 
-        {/* Hairline Projects Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* Spacious 2-Column Projects Grid for Clear Topology & Key Features */}
+        <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2">
           {filteredProjects.map((project, index) => (
             <ProjectCard
               key={project.id}
@@ -182,21 +183,25 @@ function ProjectCard({
       tech.toLowerCase().includes('bedrock'),
   );
 
+  const visibleFeatures = project.features.slice(0, 3);
+  const remainingFeatures = Math.max(0, project.features.length - visibleFeatures.length);
+
   return (
     <article className="surface-card group flex h-full flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)]">
       {/* Architecture Topology Visual Strip */}
       <ProjectTopologyPreview projectId={project.id} />
 
-      <div className="flex flex-1 flex-col justify-between space-y-5 p-6">
+      <div className="flex flex-1 flex-col justify-between gap-5 p-6">
+        {/* Title & Concise Overview */}
         <div>
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono-tech text-[11px] font-semibold text-[var(--ink-muted)]">
+            <span className="inline-flex items-center rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-mono-tech text-[11px] font-bold text-[var(--ink-secondary)]">
               {String(index + 1).padStart(2, '0')}
             </span>
 
             {hasAI && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[var(--accent)]">
-                <Sparkles className="h-2.5 w-2.5" />
+              <span className="led-outline-soft inline-flex items-center gap-1 rounded-full border border-[var(--accent)]/25 bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono-tech text-[10.5px] font-semibold text-[var(--accent)]">
+                <Sparkles className="h-3 w-3" />
                 {t('projects.aiAssisted')}
               </span>
             )}
@@ -206,87 +211,106 @@ function ProjectCard({
             <button
               type="button"
               onClick={onSelect}
-              className="text-left text-lg font-bold tracking-[-0.02em] text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent)]"
+              className="text-left text-xl font-bold leading-snug tracking-[-0.02em] text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent)]"
             >
               {project.title}
             </button>
           </h3>
 
-          <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+          <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
             {project.description}
           </p>
         </div>
 
-        {/* Highlights */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
-            <Workflow className="h-3 w-3 text-[var(--accent)]" />
-            <span>{t('projects.archHighlights')}</span>
+        {/* High-Visibility Key Features Panel */}
+        <div className="led-outline-soft rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 p-4">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.11em] text-[var(--accent)]">
+              <Workflow className="h-3.5 w-3.5" />
+              <span>{t('projects.archHighlights')}</span>
+            </div>
+            {remainingFeatures > 0 && (
+              <button
+                type="button"
+                onClick={onSelect}
+                className="font-mono-tech text-[10.5px] font-semibold text-[var(--ink-muted)] transition hover:text-[var(--accent)]"
+              >
+                {t('projects.moreFeatures', { count: remainingFeatures })}
+              </button>
+            )}
           </div>
-          <ul className="space-y-1.5">
-            {project.features.slice(0, 2).map((feat, i) => (
+
+          <ul className="space-y-2.5">
+            {visibleFeatures.map((feat, i) => (
               <li
                 key={i}
-                className="flex items-start gap-2 text-xs leading-snug text-[var(--ink-secondary)]"
+                className="flex items-start gap-2.5 text-[13px] font-medium leading-relaxed text-[var(--ink-primary)]"
               >
-                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
-                <span className="line-clamp-2">{feat}</span>
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+                <span>{feat}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Stack Chips */}
-        <div className="flex flex-wrap gap-1.5 border-t border-[var(--border-hairline)] pt-3.5">
-          {project.techStack.slice(0, 4).map((tech) => (
-            <span
-              key={tech}
-              className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono-tech text-[11px] font-medium text-[var(--ink-secondary)]"
+        {/* Bottom Stack & Actions */}
+        <div className="space-y-4 pt-1">
+          {/* Stack Chips */}
+          <div className="flex flex-wrap gap-1.5">
+            {project.techStack.slice(0, 5).map((tech) => (
+              <span
+                key={tech}
+                className="led-outline-soft rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[var(--ink-secondary)]"
+              >
+                {tech}
+              </span>
+            ))}
+            {project.techStack.length > 5 && (
+              <button
+                type="button"
+                onClick={onSelect}
+                className="rounded-lg bg-[var(--accent-soft)] px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[var(--accent)] transition hover:opacity-85"
+              >
+                +{project.techStack.length - 5}
+              </button>
+            )}
+          </div>
+
+          {/* Card Footer */}
+          <div className="flex items-center justify-between border-t border-[var(--border-hairline)] pt-4">
+            <button
+              type="button"
+              onClick={onSelect}
+              className="led-outline-soft inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--accent)]/25 bg-[var(--accent-soft)] px-4 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-[var(--accent-on)] active:scale-[0.97]"
             >
-              {tech}
-            </span>
-          ))}
-          {project.techStack.length > 4 && (
-            <span className="rounded-lg bg-[var(--bg-subtle)] px-2 py-0.5 font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
-              +{project.techStack.length - 4}
-            </span>
-          )}
-        </div>
+              <span>{t('projects.deepDive')}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
 
-        {/* Card Footer */}
-        <div className="flex items-center justify-between border-t border-[var(--border-hairline)] pt-3.5">
-          <button
-            type="button"
-            onClick={onSelect}
-            className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1 text-xs font-semibold text-[var(--accent)] transition hover:opacity-80"
-          >
-            <span>{t('projects.deepDive')}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </button>
-
-          <div className="flex items-center gap-1.5">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t('projects.sourceCode')}
-                className="flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95"
-              >
-                <Github className="h-4 w-4" />
-              </a>
-            )}
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t('projects.liveDemo')}
-                className="flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95"
-              >
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            )}
+            <div className="flex items-center gap-2">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('projects.sourceCode')}
+                  className="led-outline-soft flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95"
+                >
+                  <Github className="h-4 w-4" />
+                </a>
+              )}
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('projects.liveDemo')}
+                  className="led-outline-soft flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -309,7 +333,7 @@ function ProjectDetailSheet({
         <Dialog.Overlay className="fixed inset-0 z-[140] bg-black/45 backdrop-blur-[3px]" />
         {project && (
           <Dialog.Content
-            className="fixed inset-x-0 bottom-0 z-[150] flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[24px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-2xl focus:outline-none sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-h-[86vh] sm:max-w-3xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-[20px]"
+            className="led-outline fixed inset-x-0 bottom-0 z-[150] flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[24px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-2xl focus:outline-none sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-h-[86vh] sm:max-w-3xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-[20px]"
             style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
           >
             {/* Mobile drag bar */}

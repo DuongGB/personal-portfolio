@@ -13,6 +13,7 @@ import avatar from '@/assets/avt.jpg';
 import { CV_URL, EMAIL } from '@/utils/data';
 import SeasonalBanner from '@/seasonal/SeasonalBanner';
 import SeasonalDecorLayer from '@/seasonal/SeasonalDecorLayer';
+import SeasonalProfileCardBackdrop from '@/seasonal/SeasonalProfileCardBackdrop';
 import { useSeasonalTheme } from '@/seasonal/useSeasonalTheme';
 import { SeasonalEmblemIcon } from '@/seasonal/motifs';
 
@@ -34,10 +35,10 @@ export default function Hero() {
   const enterProps = prefersReducedMotion
     ? {}
     : {
-        initial: { opacity: 0, y: 10 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.34, ease: [0.23, 1, 0.32, 1] as const },
-      };
+      initial: { opacity: 0, y: 10 },
+      animate: { opacity: 1, y: 0 },
+      transition: { duration: 0.34, ease: [0.23, 1, 0.32, 1] as const },
+    };
 
   return (
     <section
@@ -129,18 +130,21 @@ export default function Hero() {
             {...(prefersReducedMotion
               ? {}
               : {
-                  initial: { opacity: 0, y: 12 },
-                  animate: { opacity: 1, y: 0 },
-                  transition: { duration: 0.36, delay: 0.06, ease: [0.23, 1, 0.32, 1] as const },
-                })}
+                initial: { opacity: 0, y: 12 },
+                animate: { opacity: 1, y: 0 },
+                transition: { duration: 0.36, delay: 0.06, ease: [0.23, 1, 0.32, 1] as const },
+              })}
             className="mx-auto w-full max-w-[460px] lg:max-w-none"
           >
             <div className="surface-card relative overflow-hidden p-6 sm:p-8">
+              {/* Minimalist Corner-Framed Seasonal Artwork (center kept 100% clear for text) */}
+              {activeEvent && <SeasonalProfileCardBackdrop eventId={activeEvent.id} />}
+
               {/* Subtle seasonal top hairline accent when a holiday is active */}
               {activeEvent && (
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-80"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] opacity-85"
                   style={{
                     background:
                       'linear-gradient(90deg, transparent 5%, var(--accent) 35%, var(--season-secondary) 65%, transparent 95%)',
@@ -149,7 +153,7 @@ export default function Hero() {
               )}
 
               {/* Avatar + Basic Personal Information */}
-              <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:text-left">
+              <div className="relative z-10 flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:text-left">
                 <div className="relative shrink-0">
                   <div className="h-28 w-28 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] shadow-sm sm:h-32 sm:w-32">
                     <img
@@ -160,7 +164,7 @@ export default function Hero() {
                   </div>
                   <span
                     aria-hidden="true"
-                    className="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-on)] ring-[3px] ring-[var(--bg-surface)] shadow-sm"
+                    className="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-on)] shadow-md ring-[3px] ring-[var(--bg-surface)]"
                   >
                     {activeEvent ? (
                       <SeasonalEmblemIcon

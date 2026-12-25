@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 40" width="600" height="40" fill="none">
+  <!-- Delicate curved champagne-gold garland string with stars & dots -->
+  <path d="M24 10C156 30 444 30 576 10" stroke="#C89F5D" stroke-opacity="0.45" stroke-width="1.15" stroke-linecap="round" />
+  <circle cx="110" cy="19" r="2" fill="#C89F5D" fill-opacity="0.68" />
+  <circle cx="205" cy="24" r="2.2" fill="#D9B77A" fill-opacity="0.78" />
+  <circle cx="395" cy="24" r="2.2" fill="#D9B77A" fill-opacity="0.78" />
+  <circle cx="490" cy="19" r="2" fill="#C89F5D" fill-opacity="0.68" />
+  <!-- Center 4-point sparkle -->
+  <path d="M300 15L302.5 22.5L310 25L302.5 27.5L300 35L297.5 27.5L290 25L297.5 22.5Z" fill="#C89F5D" fill-opacity="0.88" />
+  <path d="M158 18L159.4 21.6L163 23L159.4 24.4L158 28L156.6 24.4L153 23L156.6 21.6Z" fill="#D9B77A" fill-opacity="0.72" />
+  <path d="M442 18L443.4 21.6L447 23L443.4 24.4L442 28L440.6 24.4L437 23L440.6 21.6Z" fill="#D9B77A" fill-opacity="0.72" />
+</svg>

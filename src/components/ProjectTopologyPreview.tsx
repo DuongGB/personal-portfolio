@@ -1,5 +1,6 @@
 import {
   Brain,
+  ChevronRight,
   Cloud,
   Database,
   Monitor,
@@ -83,7 +84,7 @@ const FALLBACK_TOPOLOGY: TopologySpec = {
 };
 
 /**
- * Clean, honest architectural topology visual strip derived from each project's real stack.
+ * High-legibility 3-tier architecture pipeline header for each project card & detail sheet.
  */
 export default function ProjectTopologyPreview({ projectId }: { projectId: string }) {
   const spec = PROJECT_TOPOLOGIES[projectId] ?? FALLBACK_TOPOLOGY;
@@ -91,46 +92,48 @@ export default function ProjectTopologyPreview({ projectId }: { projectId: strin
   return (
     <div
       aria-hidden="true"
-      className="relative flex h-28 shrink-0 flex-col justify-between overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 px-4 py-3"
+      className="relative flex shrink-0 flex-col gap-3 overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 px-5 py-4"
     >
       <div className="flex items-center justify-between">
-        <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+        <span className="font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.13em] text-[var(--ink-secondary)]">
           {spec.layerTag}
         </span>
-        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)] opacity-75" />
+        <span className="h-2 w-2 rounded-full bg-[var(--accent)] shadow-[0_0_8px_var(--accent)]" />
       </div>
 
-      {/* 3-Node Pipeline Schematic */}
-      <div className="relative flex items-center justify-between gap-1.5">
-        {/* Hairline connector line behind nodes */}
-        <div className="pointer-events-none absolute inset-x-8 top-1/2 -translate-y-1/2 border-t border-dashed border-[var(--border-strong)]" />
-
+      {/* 3-Node Architecture Pipeline with clear directional connectors */}
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center sm:gap-1.5">
         {spec.nodes.map((node, index) => (
-          <div
-            key={node.label}
-            className={`relative z-10 flex min-w-0 flex-1 items-center gap-1.5 rounded-xl border px-2 py-1.5 ${
-              index === 1
-                ? 'border-[var(--accent)]/35 bg-[var(--bg-surface)]'
-                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]/95'
-            }`}
-          >
-            <span
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${
+          <div key={node.label} className="contents">
+            <div
+              className={`relative z-10 flex min-w-0 items-center gap-2.5 rounded-xl border px-3 py-2 transition-colors ${
                 index === 1
-                  ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)]'
+                  ? 'led-outline border-[var(--accent)]/45 bg-[var(--bg-surface)] shadow-xs'
+                  : 'led-outline-soft border-[var(--border-hairline)] bg-[var(--bg-surface)]/95'
               }`}
             >
-              <node.icon className="h-3.5 w-3.5" />
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-[10.5px] font-semibold leading-tight text-[var(--ink-primary)]">
-                {node.label}
-              </p>
-              <p className="truncate font-mono-tech text-[9px] leading-tight text-[var(--ink-muted)]">
-                {node.sub}
-              </p>
+              <span
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                  index === 1
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                    : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)]'
+                }`}
+              >
+                <node.icon className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-semibold leading-snug text-[var(--ink-primary)]">
+                  {node.label}
+                </p>
+                <p className="truncate font-mono-tech text-[10px] leading-snug text-[var(--ink-muted)]">
+                  {node.sub}
+                </p>
+              </div>
             </div>
+
+            {index < spec.nodes.length - 1 && (
+              <ChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-[var(--accent)] opacity-75 sm:block" />
+            )}
           </div>
         ))}
       </div>

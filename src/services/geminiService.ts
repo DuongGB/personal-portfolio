@@ -119,7 +119,7 @@ function normalizeText(text: string): string {
     .trim()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "") // Bỏ dấu tiếng Việt
-    .replace(/[.,?/#!$%^&* text;:{}=\-_`~()]/g, "") // Bỏ ký tự đặc biệt
+    .replace(/[.,?/#!$%^&*;:{}=\-_`~()]/g, "") // Bỏ ký tự đặc biệt
     .replace(/\s+/g, ""); // Bỏ khoảng trắng
 }
 
@@ -157,15 +157,8 @@ function cleanExpiredCache(cache: CacheData): CacheData {
     if (now - cache[key].timestamp < ONE_DAY_MS) {
       cleaned[key] = cache[key];
     } else {
-      cleaned[key] = null as any;
-      delete cleaned[key];
       changed = true;
     }
-  }
-
-  if (cleaned) {
-    // filter nulls
-    Object.keys(cleaned).forEach(k => cleaned[k] === null && delete cleaned[k]);
   }
 
   if (changed) {
@@ -190,7 +183,7 @@ function findSimilarCache(query: string, lng: string): string | null {
       if (cacheKey.startsWith(queryKeyPrefix)) {
         const cachedNormQuery = cacheKey.substring(queryKeyPrefix.length);
         const similarity = getSimilarity(normQuery, cachedNormQuery);
-        
+
         // Match if similarity is 82% or higher
         if (similarity >= 0.82) {
           return cache[cacheKey].response;

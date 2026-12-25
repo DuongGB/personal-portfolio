@@ -19,13 +19,17 @@ export default function SeasonalBanner() {
       <div
         role="status"
         aria-live="polite"
-        className="inline-flex max-w-full items-center gap-2.5 rounded-2xl border pl-3.5 pr-1.5 py-1.5 text-xs sm:rounded-full sm:py-1 sm:text-[13px] font-medium backdrop-blur-md transition-colors"
+        className="relative inline-flex max-w-full items-center gap-2.5 overflow-hidden rounded-2xl border bg-[var(--bg-surface)]/92 pl-3.5 pr-1.5 py-1.5 text-xs sm:rounded-full sm:py-1 sm:text-[13px] font-medium shadow-xs backdrop-blur-md transition-colors"
         style={{
-          background: 'var(--season-banner-bg)',
           borderColor: 'var(--season-banner-border)',
           color: 'var(--season-banner-text)',
         }}
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{ background: 'var(--season-banner-bg)' }}
+        />
         <span className="flex h-5 w-5 shrink-0 items-center justify-center text-[var(--accent)]">
           <SeasonalEmblemIcon eventId={activeEvent.id} className="h-4 w-4" />
         </span>

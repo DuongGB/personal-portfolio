@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SEASONAL_EVENTS } from '../src/seasonal/events.ts';
+import { SEASONAL_THEME_ASSETS } from '../src/seasonal/themeAssets.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -173,6 +174,21 @@ describe('Cupertino Minimalist & 16 Seasonal Token Contrast (WCAG AA)', () => {
     assert.ok(riseBlock, 'Missing @keyframes seasonal-rise');
     assert.match(riseBlock[1], /108vh/, 'seasonal-rise must start at 108vh, not element-relative %');
     assert.match(riseBlock[1], /-14vh/, 'seasonal-rise must end at -14vh, not element-relative %');
+  });
+
+  it('registers lightweight, existing transparent SVG assets for all 7 Vietnamese holidays', () => {
+    for (const event of SEASONAL_EVENTS) {
+      const assets = SEASONAL_THEME_ASSETS[event.id];
+      assert.ok(assets, `Missing SEASONAL_THEME_ASSETS entry for ${event.id}`);
+      for (const spec of [assets.heroCorner, assets.heroSecondaryCorner, assets.footerAccent, assets.divider]) {
+        assert.ok(spec.src.startsWith('/seasonal/'), `Asset path must start with /seasonal/: ${spec.src}`);
+        const diskPath = path.join(ROOT, 'public', spec.src.replace(/^\//, ''));
+        assert.ok(fs.existsSync(diskPath), `Missing seasonal asset on disk: ${diskPath}`);
+        const raw = fs.readFileSync(diskPath, 'utf8');
+        assert.match(raw, /<svg[\s>]/, `Asset must be valid SVG: ${spec.src}`);
+        assert.ok(raw.length < 16384, `Seasonal SVG should remain lightweight (<16KB): ${spec.src} (${raw.length}B)`);
+      }
+    }
   });
 });
 
