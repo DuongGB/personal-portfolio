@@ -30,25 +30,27 @@ export default function SeasonalBanner() {
           <SeasonalEmblemIcon eventId={activeEvent.id} className="h-4 w-4" />
         </span>
 
-        <span className="line-clamp-2 sm:truncate font-semibold leading-snug">
-          {t(`seasonal.events.${activeEvent.id}.greeting`)}
-        </span>
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1">
+          <span className="line-clamp-2 sm:truncate font-semibold leading-snug">
+            {t(`seasonal.events.${activeEvent.id}.greeting`)}
+          </span>
 
-        {isPreview && (
-          <button
-            type="button"
-            onClick={resetToAuto}
-            className="hidden sm:inline-flex shrink-0 items-center rounded-full border border-current/25 px-2.5 py-0.5 text-[11px] font-semibold opacity-90 transition hover:opacity-100 active:scale-95"
-          >
-            {t('seasonal.previewTag')} · {t('seasonal.resetAuto')}
-          </button>
-        )}
+          {isPreview && (
+            <button
+              type="button"
+              onClick={resetToAuto}
+              className="inline-flex min-h-[28px] shrink-0 items-center rounded-full border border-current/25 px-2.5 py-0.5 text-[11px] font-semibold opacity-90 transition hover:opacity-100 active:scale-95"
+            >
+              {t('seasonal.previewTag')} · {t('seasonal.resetAuto')}
+            </button>
+          )}
+        </div>
 
         <button
           type="button"
           onClick={dismissBanner}
           aria-label={t('seasonal.dismissBanner')}
-          className="flex h-10 w-10 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full opacity-75 transition hover:bg-black/5 hover:opacity-100 active:scale-95 dark:hover:bg-white/10"
+          className="flex h-11 w-11 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full opacity-75 transition hover:bg-black/5 hover:opacity-100 active:scale-95 dark:hover:bg-white/10"
         >
           <X className="h-3.5 w-3.5" />
         </button>

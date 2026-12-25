@@ -73,6 +73,18 @@ describe('Cupertino Minimalist & 16 Seasonal Token Contrast (WCAG AA)', () => {
         `${modeName} --ink-secondary on --bg-surface must be >= 4.5`,
       );
       assert.ok(
+        contrastRatio(tokens['--ink-muted'], tokens['--bg-canvas']) >= 4.5,
+        `${modeName} --ink-muted on --bg-canvas must be >= 4.5`,
+      );
+      assert.ok(
+        contrastRatio(tokens['--ink-muted'], tokens['--bg-surface']) >= 4.5,
+        `${modeName} --ink-muted on --bg-surface must be >= 4.5`,
+      );
+      assert.ok(
+        contrastRatio(tokens['--ink-muted'], tokens['--bg-subtle']) >= 4.5,
+        `${modeName} --ink-muted on --bg-subtle must be >= 4.5`,
+      );
+      assert.ok(
         contrastRatio(tokens['--accent'], tokens['--bg-canvas']) >= 4.5,
         `${modeName} default --accent on --bg-canvas must be >= 4.5`,
       );
@@ -97,6 +109,12 @@ describe('Cupertino Minimalist & 16 Seasonal Token Contrast (WCAG AA)', () => {
         ...lightBase,
         ...extractCssBlockVars(css, new RegExp(`html\\[data-season="${escapedId}"\\]\\s*\\{([^}]*)\\}`)),
       };
+      // Swatch metadata must stay synced with Light mode --accent token
+      assert.equal(
+        event.swatchLight.toUpperCase(),
+        lightSeason['--accent'].toUpperCase(),
+        `${event.id} swatchLight (${event.swatchLight}) must match light --accent (${lightSeason['--accent']})`,
+      );
       const darkSeason = {
         ...darkBase,
         ...extractCssBlockVars(css, new RegExp(`html\\.dark\\[data-season="${escapedId}"\\]\\s*\\{([^}]*)\\}`)),
@@ -108,6 +126,7 @@ describe('Cupertino Minimalist & 16 Seasonal Token Contrast (WCAG AA)', () => {
       ] as const) {
         const accentOnCanvas = contrastRatio(tokens['--accent'], tokens['--bg-canvas']);
         const accentOnSurface = contrastRatio(tokens['--accent'], tokens['--bg-surface']);
+        const accentOnSubtle = contrastRatio(tokens['--accent'], tokens['--bg-subtle']);
         const textOnAccent = contrastRatio(tokens['--accent-on'], tokens['--accent']);
         const bannerText = contrastRatio(tokens['--season-banner-text'], tokens['--bg-surface']);
 
@@ -120,6 +139,10 @@ describe('Cupertino Minimalist & 16 Seasonal Token Contrast (WCAG AA)', () => {
           `${event.id} (${modeName}) --accent on --bg-surface = ${accentOnSurface.toFixed(2)} (< 4.5)`,
         );
         assert.ok(
+          accentOnSubtle >= 4.5,
+          `${event.id} (${modeName}) --accent on --bg-subtle = ${accentOnSubtle.toFixed(2)} (< 4.5)`,
+        );
+        assert.ok(
           textOnAccent >= 4.5,
           `${event.id} (${modeName}) --accent-on on --accent = ${textOnAccent.toFixed(2)} (< 4.5)`,
         );
@@ -129,6 +152,12 @@ describe('Cupertino Minimalist & 16 Seasonal Token Contrast (WCAG AA)', () => {
         );
       }
     }
+  });
+  it('uses viewport-relative vh units in seasonal-rise keyframes so lanterns travel across Hero', () => {
+    const riseBlock = /@keyframes\s+seasonal-rise\s*\{([\s\S]*?)\n\}/.exec(css);
+    assert.ok(riseBlock, 'Missing @keyframes seasonal-rise');
+    assert.match(riseBlock[1], /108vh/, 'seasonal-rise must start at 108vh, not element-relative %');
+    assert.match(riseBlock[1], /-14vh/, 'seasonal-rise must end at -14vh, not element-relative %');
   });
 });
 

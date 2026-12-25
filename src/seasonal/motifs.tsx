@@ -2,24 +2,31 @@ import type { SeasonalEventId } from './types';
 
 /**
  * Crisp 16px vector emblems for banners, switcher rows, and footer credits.
+ * When `monochrome` is true (e.g. inside colored switcher swatches), never reference
+ * global active-theme CSS variables so each holiday's icon stays high-contrast and accurate.
  */
 export function SeasonalEmblemIcon({
   eventId,
   className = 'h-4 w-4',
+  monochrome = false,
 }: {
   eventId: SeasonalEventId;
   className?: string;
+  monochrome?: boolean;
 }) {
+  const secondaryFill = monochrome ? '#FEF08A' : 'var(--season-secondary)';
+  const centerCutout = monochrome ? 'currentColor' : 'var(--bg-surface)';
+
   switch (eventId) {
     case 'tet-nguyen-dan':
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <circle cx="12" cy="6.5" r="3" fill="currentColor" opacity="0.9" />
-          <circle cx="17.2" cy="10.3" r="3" fill="currentColor" opacity="0.9" />
-          <circle cx="15.2" cy="16.4" r="3" fill="currentColor" opacity="0.9" />
-          <circle cx="8.8" cy="16.4" r="3" fill="currentColor" opacity="0.9" />
-          <circle cx="6.8" cy="10.3" r="3" fill="currentColor" opacity="0.9" />
-          <circle cx="12" cy="12" r="2.1" fill="var(--season-secondary)" />
+          <circle cx="12" cy="6.5" r="3" fill="currentColor" opacity="0.92" />
+          <circle cx="17.2" cy="10.3" r="3" fill="currentColor" opacity="0.92" />
+          <circle cx="15.2" cy="16.4" r="3" fill="currentColor" opacity="0.92" />
+          <circle cx="8.8" cy="16.4" r="3" fill="currentColor" opacity="0.92" />
+          <circle cx="6.8" cy="10.3" r="3" fill="currentColor" opacity="0.92" />
+          <circle cx="12" cy="12" r="2.1" fill={secondaryFill} />
         </svg>
       );
     case 'quoc-khanh':
@@ -27,8 +34,8 @@ export function SeasonalEmblemIcon({
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
           <polygon
             points="12,2.5 14.8,9 21.8,9.4 16.4,14 18.1,21 12,17.2 5.9,21 7.6,14 2.2,9.4 9.2,9"
-            fill="var(--season-secondary)"
-            stroke="currentColor"
+            fill={secondaryFill}
+            stroke={monochrome ? '#FEF08A' : 'currentColor'}
             strokeWidth="1.2"
             strokeLinejoin="round"
           />
@@ -41,7 +48,7 @@ export function SeasonalEmblemIcon({
           <polygon
             points="12,6.5 13.5,10.2 17.5,10.5 14.4,13 15.4,16.8 12,14.7 8.6,16.8 9.6,13 6.5,10.5 10.5,10.2"
             fill="currentColor"
-            opacity="0.88"
+            opacity="0.92"
           />
         </svg>
       );
@@ -56,7 +63,7 @@ export function SeasonalEmblemIcon({
           />
           <polygon
             points="7.5,4.5 8.4,6.7 10.8,6.8 8.9,8.3 9.5,10.6 7.5,9.3 5.5,10.6 6.1,8.3 4.2,6.8 6.6,6.7"
-            fill="var(--season-secondary)"
+            fill={secondaryFill}
           />
         </svg>
       );
@@ -77,7 +84,7 @@ export function SeasonalEmblemIcon({
             strokeWidth="1.6"
             strokeLinecap="round"
           />
-          <circle cx="12" cy="12" r="2.2" fill="var(--bg-surface)" stroke="currentColor" strokeWidth="1.4" />
+          <circle cx="12" cy="12" r="2.2" fill={centerCutout} stroke="currentColor" strokeWidth="1.4" />
         </svg>
       );
     case 'tet-duong-lich':
@@ -87,7 +94,7 @@ export function SeasonalEmblemIcon({
             d="M12 2.5L13.8 9.2L20.5 11L13.8 12.8L12 19.5L10.2 12.8L3.5 11L10.2 9.2L12 2.5Z"
             fill="currentColor"
           />
-          <circle cx="18.5" cy="5.5" r="1.4" fill="var(--season-secondary)" />
+          <circle cx="18.5" cy="5.5" r="1.4" fill={secondaryFill} />
         </svg>
       );
   }

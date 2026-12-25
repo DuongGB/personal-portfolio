@@ -13,7 +13,6 @@ export default function LanguageSwitcher({ size = 'compact' }: LanguageSwitcherP
   const setLanguage = (lang: 'en' | 'vi') => {
     if (currentLang !== lang) {
       void i18n.changeLanguage(lang);
-      localStorage.setItem('language', lang);
     }
   };
 

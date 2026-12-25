@@ -24,8 +24,6 @@ export interface SeasonalEventConfig {
   swatchDark: string;
   secondaryLight: string;
   secondaryDark: string;
-  themeColorLight: string;
-  themeColorDark: string;
 }
 
 export interface SeasonalUrlOverride {

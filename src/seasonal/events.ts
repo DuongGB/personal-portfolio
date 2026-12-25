@@ -30,8 +30,6 @@ export const SEASONAL_EVENTS: readonly SeasonalEventConfig[] = [
     swatchDark: '#F87171',
     secondaryLight: '#9A6B12',
     secondaryDark: '#FBBF24',
-    themeColorLight: '#FAF9F6',
-    themeColorDark: '#0A0A0C',
   },
   {
     id: 'quoc-khanh',
@@ -40,12 +38,10 @@ export const SEASONAL_EVENTS: readonly SeasonalEventConfig[] = [
     start: { month: 8, day: 29 },
     end: { month: 9, day: 4 },
     aliases: ['quoc-khanh', '2-9', 'national-day'],
-    swatchLight: '#C81E1E',
+    swatchLight: '#BE121E',
     swatchDark: '#F87171',
     secondaryLight: '#9A6B06',
     secondaryDark: '#FACC15',
-    themeColorLight: '#FAF9F6',
-    themeColorDark: '#0A0A0C',
   },
   {
     id: 'trung-thu',
@@ -58,8 +54,6 @@ export const SEASONAL_EVENTS: readonly SeasonalEventConfig[] = [
     swatchDark: '#FBBF24',
     secondaryLight: '#1E3A8A',
     secondaryDark: '#93C5FD',
-    themeColorLight: '#FAF9F6',
-    themeColorDark: '#0A0A0C',
   },
   {
     id: 'giai-phong-mien-nam',
@@ -68,12 +62,10 @@ export const SEASONAL_EVENTS: readonly SeasonalEventConfig[] = [
     start: { month: 4, day: 27 },
     end: { month: 5, day: 2 },
     aliases: ['giai-phong-mien-nam', '30-4', 'reunification'],
-    swatchLight: '#BE123C',
+    swatchLight: '#B91C3B',
     swatchDark: '#FB7185',
     secondaryLight: '#9A6B06',
     secondaryDark: '#FACC15',
-    themeColorLight: '#FAF9F6',
-    themeColorDark: '#0A0A0C',
   },
   {
     id: 'gio-to-hung-vuong',
@@ -86,8 +78,6 @@ export const SEASONAL_EVENTS: readonly SeasonalEventConfig[] = [
     swatchDark: '#FB923C',
     secondaryLight: '#854D0E',
     secondaryDark: '#FBBF24',
-    themeColorLight: '#FAF9F6',
-    themeColorDark: '#0A0A0C',
   },
   {
     id: 'giang-sinh',
@@ -96,12 +86,10 @@ export const SEASONAL_EVENTS: readonly SeasonalEventConfig[] = [
     start: { month: 12, day: 18 },
     end: { month: 12, day: 26 },
     aliases: ['giang-sinh', 'noel', 'christmas'],
-    swatchLight: '#15803D',
+    swatchLight: '#157347',
     swatchDark: '#4ADE80',
     secondaryLight: '#B91C1C',
     secondaryDark: '#F87171',
-    themeColorLight: '#FAF9F6',
-    themeColorDark: '#0A0A0C',
   },
   {
     id: 'tet-duong-lich',
@@ -110,12 +98,10 @@ export const SEASONAL_EVENTS: readonly SeasonalEventConfig[] = [
     start: { month: 12, day: 30 },
     end: { month: 1, day: 2 },
     aliases: ['tet-duong-lich', 'new-year', 'nyd'],
-    swatchLight: '#8F640A',
+    swatchLight: '#8C5E08',
     swatchDark: '#F5C451',
     secondaryLight: '#334155',
     secondaryDark: '#CBD5E1',
-    themeColorLight: '#FAF9F6',
-    themeColorDark: '#0A0A0C',
   },
 ] as const;
 
@@ -231,6 +217,18 @@ export function resolveSeasonalState(params: {
       detectedEvent,
       source: 'auto',
       isPreview: false,
+      effectiveDate,
+    };
+  }
+
+  // Explicit URL ?date=YYYY-MM-DD QA/demo simulation overrides session preview and persisted 'off'
+  if (urlOverride.simulatedDate) {
+    return {
+      activeSeason: detectedEvent ? detectedEvent.id : 'default',
+      activeEvent: detectedEvent,
+      detectedEvent,
+      source: 'url',
+      isPreview: Boolean(detectedEvent),
       effectiveDate,
     };
   }

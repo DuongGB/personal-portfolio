@@ -1,5 +1,4 @@
 import { ArrowUp, Mail } from 'lucide-react';
-import { Link } from 'react-scroll';
 import { useTranslation } from 'react-i18next';
 import { EMAIL, NAV_LINKS } from '@/utils/data';
 import { Github as CustomGithub, Linkedin as CustomLinkedin } from './icons/CustomSocials';
@@ -52,20 +51,18 @@ export default function Footer() {
             )}
           </div>
 
-          {/* Quick Nav Links */}
-          <div className="flex flex-wrap gap-x-5 gap-y-2 md:col-span-4">
+          {/* Quick Nav Links (semantic anchor links for full keyboard & screen-reader access) */}
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 md:col-span-4">
             {NAV_LINKS.map((link) => (
-              <Link
+              <a
                 key={link.target}
-                to={link.target}
-                smooth
-                duration={450}
-                className="cursor-pointer py-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--accent)]"
+                href={`#${link.target}`}
+                className="inline-flex min-h-[44px] sm:min-h-0 items-center py-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--accent)]"
               >
                 {t(`nav.${link.target}`)}
-              </Link>
+              </a>
             ))}
-          </div>
+          </nav>
 
           {/* Socials (44px touch targets) */}
           <div className="flex items-center gap-2 md:col-span-3 md:justify-end">
@@ -88,16 +85,14 @@ export default function Footer() {
         <div className="mt-8 flex flex-col gap-4 font-mono-tech text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between">
           <div>{t('footer.copyright', { year: currentYear })}</div>
 
-          <Link to="home" smooth duration={500}>
-            <button
-              type="button"
-              aria-label={t('footer.backToTop')}
-              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95"
-            >
-              <span>{t('footer.backToTop')}</span>
-              <ArrowUp className="h-3.5 w-3.5" />
-            </button>
-          </Link>
+          <a
+            href="#home"
+            aria-label={t('footer.backToTop')}
+            className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95"
+          >
+            <span>{t('footer.backToTop')}</span>
+            <ArrowUp className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
     </footer>

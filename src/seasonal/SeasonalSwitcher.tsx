@@ -21,8 +21,7 @@ export default function SeasonalSwitcher({ compact = false }: SeasonalSwitcherPr
   const {
     activeEvent,
     detectedEvent,
-    persistedMode,
-    isPreview,
+    source,
     motionPaused,
     osReducedMotion,
     setMode,
@@ -30,9 +29,12 @@ export default function SeasonalSwitcher({ compact = false }: SeasonalSwitcherPr
     toggleMotion,
   } = useSeasonalTheme();
 
+  const isAutoSelected = source === 'auto';
+  const isOffSelected = source === 'off' || (source === 'url' && !activeEvent);
+
   const triggerLabel = activeEvent
     ? t(`seasonal.events.${activeEvent.id}.shortLabel`)
-    : persistedMode === 'off'
+    : isOffSelected
       ? t('seasonal.buttonOff')
       : t('seasonal.buttonAuto');
 
@@ -91,7 +93,7 @@ export default function SeasonalSwitcher({ compact = false }: SeasonalSwitcherPr
               <button
                 type="button"
                 aria-label={t('nav.closeMenu')}
-                className="flex h-10 w-10 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)] active:scale-95"
+                className="flex h-11 w-11 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)] active:scale-95"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -109,7 +111,7 @@ export default function SeasonalSwitcher({ compact = false }: SeasonalSwitcherPr
                   setOpen(false);
                 }}
                 className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition active:scale-[0.99] ${
-                  persistedMode === 'auto' && !isPreview
+                  isAutoSelected
                     ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                     : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--border-strong)]'
                 }`}
@@ -131,7 +133,7 @@ export default function SeasonalSwitcher({ compact = false }: SeasonalSwitcherPr
                     </p>
                   </div>
                 </div>
-                {persistedMode === 'auto' && !isPreview && (
+                {isAutoSelected && (
                   <Check className="h-4 w-4 shrink-0 text-[var(--accent)]" />
                 )}
               </button>
@@ -143,7 +145,7 @@ export default function SeasonalSwitcher({ compact = false }: SeasonalSwitcherPr
                   setOpen(false);
                 }}
                 className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition active:scale-[0.99] ${
-                  persistedMode === 'off' && !isPreview
+                  isOffSelected
                     ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                     : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--border-strong)]'
                 }`}
@@ -156,7 +158,7 @@ export default function SeasonalSwitcher({ compact = false }: SeasonalSwitcherPr
                     {t('seasonal.modeOffDesc')}
                   </p>
                 </div>
-                {persistedMode === 'off' && !isPreview && (
+                {isOffSelected && (
                   <Check className="h-4 w-4 shrink-0 text-[var(--accent)]" />
                 )}
               </button>
@@ -189,7 +191,7 @@ export default function SeasonalSwitcher({ compact = false }: SeasonalSwitcherPr
                           className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white"
                           style={{ backgroundColor: event.swatchLight }}
                         >
-                          <SeasonalEmblemIcon eventId={event.id} className="h-3.5 w-3.5" />
+                          <SeasonalEmblemIcon eventId={event.id} className="h-3.5 w-3.5" monochrome />
                         </span>
                         <div className="min-w-0">
                           <p className="truncate text-xs font-semibold text-[var(--ink-primary)]">

@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-scroll';
 import {
   ArrowRight,
   Brain,
@@ -90,15 +89,13 @@ export default function Hero() {
 
             {/* Action Cluster */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link to="projects" smooth duration={450}>
-                <button
-                  type="button"
-                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-on)] transition hover:bg-[var(--accent-hover)] active:scale-[0.97]"
-                >
-                  <span>{t('hero.cta')}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </button>
-              </Link>
+              <a
+                href="#projects"
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-on)] transition hover:bg-[var(--accent-hover)] active:scale-[0.97]"
+              >
+                <span>{t('hero.cta')}</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </a>
 
               <a
                 href={CV_URL}
@@ -110,15 +107,13 @@ export default function Hero() {
                 <span>{t('hero.download')}</span>
               </a>
 
-              <Link to="contact" smooth duration={450}>
-                <button
-                  type="button"
-                  className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] transition hover:text-[var(--accent)] active:scale-[0.97]"
-                >
-                  <span>{t('hero.email')}</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </button>
-              </Link>
+              <a
+                href="#contact"
+                className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] transition hover:text-[var(--accent)] active:scale-[0.97]"
+              >
+                <span>{t('hero.email')}</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </a>
             </div>
 
             {/* Social Links (44px tap targets) */}

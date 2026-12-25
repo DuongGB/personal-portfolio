@@ -9,6 +9,8 @@ import { cn } from '@/utils';
 import SeasonalSwitcher from '@/seasonal/SeasonalSwitcher';
 import LanguageSwitcher from './LanguageSwitcher';
 
+const SECTION_IDS = NAV_LINKS.map((link) => link.target);
+
 interface NavbarProps {
   isDark: boolean;
   toggleTheme: () => void;
@@ -18,8 +20,7 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { t } = useTranslation();
-  const sectionIds = NAV_LINKS.map((link) => link.target);
-  const activeSection = useScrollSpy(sectionIds, 96);
+  const activeSection = useScrollSpy(SECTION_IDS, 96);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 18);

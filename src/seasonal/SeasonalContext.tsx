@@ -57,8 +57,16 @@ function clearSeasonParamFromUrl(): string {
   if (typeof window === 'undefined') return '';
   try {
     const url = new URL(window.location.href);
+    let mutated = false;
     if (url.searchParams.has('season')) {
       url.searchParams.delete('season');
+      mutated = true;
+    }
+    if (url.searchParams.has('date')) {
+      url.searchParams.delete('date');
+      mutated = true;
+    }
+    if (mutated) {
       window.history.replaceState({}, '', url.pathname + url.search + url.hash);
     }
     return url.search;

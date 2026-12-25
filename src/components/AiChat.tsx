@@ -192,6 +192,12 @@ export default function AiChat() {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  const closeChat = useCallback(() => {
+    setIsOpen(false);
+    setTimeout(() => triggerRef.current?.focus(), 0);
+  }, []);
 
   const suggestions = currentLang === 'vi' ? SUGGESTIONS_VI : SUGGESTIONS_EN;
 
@@ -208,12 +214,19 @@ export default function AiChat() {
   }, [displayedHistory, isLoading, isOpen]);
 
   useEffect(() => {
-    if (isOpen) {
-      const timer = setTimeout(() => inputRef.current?.focus(), 140);
-      return () => clearTimeout(timer);
-    }
-    return undefined;
-  }, [isOpen]);
+    if (!isOpen) return undefined;
+    const timer = setTimeout(() => inputRef.current?.focus(), 140);
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeChat();
+      }
+    };
+    window.addEventListener('keydown', onEscape);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('keydown', onEscape);
+    };
+  }, [isOpen, closeChat]);
 
   const handleSend = useCallback(
     async (text: string) => {
@@ -283,6 +296,9 @@ export default function AiChat() {
     <>
       {isOpen && (
         <div
+          role="dialog"
+          aria-modal="false"
+          aria-label={t('aiChat.title')}
           className="ai-chat-panel surface-glass fixed right-4 z-[90] flex w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-[20px] shadow-2xl sm:right-6"
           style={{
             bottom: 'max(1.25rem, env(safe-area-inset-bottom))',
@@ -307,9 +323,9 @@ export default function AiChat() {
             </div>
             <button
               type="button"
-              onClick={() => setIsOpen(false)}
+              onClick={closeChat}
               aria-label="Close chat"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink-secondary)] transition hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] active:scale-95"
+              className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-[var(--ink-secondary)] transition hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] active:scale-95"
             >
               <ChevronDown className="h-5 w-5" strokeWidth={1.8} />
             </button>
@@ -337,7 +353,7 @@ export default function AiChat() {
                     key={idx}
                     type="button"
                     onClick={() => void handleSend(chip.text)}
-                    className="flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    className="flex min-h-[44px] sm:min-h-[34px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   >
                     <chip.icon className="h-3.5 w-3.5 opacity-70" strokeWidth={1.8} />
                     <span>{chip.text}</span>
@@ -371,7 +387,7 @@ export default function AiChat() {
                 onClick={() => void handleSend(input)}
                 disabled={!input.trim() || isLoading}
                 aria-label="Send message"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-on)] transition hover:bg-[var(--accent-hover)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+                className="flex h-11 w-11 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-on)] transition hover:bg-[var(--accent-hover)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
               >
                 {isLoading ? (
                   <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.8} />
@@ -389,8 +405,11 @@ export default function AiChat() {
 
       {/* Floating Trigger Button */}
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setIsOpen(true)}
+        tabIndex={isOpen ? -1 : 0}
+        aria-hidden={isOpen}
         aria-label="Open AI chat assistant"
         style={{ bottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
         className={`fixed right-4 z-[90] flex h-13 w-13 items-center justify-center rounded-2xl bg-[var(--accent)] text-[var(--accent-on)] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] active:scale-95 sm:right-6 ${

@@ -105,7 +105,7 @@ export default function Contact() {
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>{t('contact.fastTrack')}</span>
                 </div>
-                <span className="font-mono-tech text-[10.5px] font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="font-mono-tech text-[10.5px] font-semibold text-emerald-700 dark:text-emerald-400">
                   {t('contact.availableNow')}
                 </span>
               </div>
@@ -130,12 +130,12 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="inline-flex min-h-[40px] sm:min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 text-xs font-semibold text-[var(--ink-primary)] transition hover:border-[var(--border-strong)] active:scale-95"
+                  className="inline-flex min-h-[44px] sm:min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 text-xs font-semibold text-[var(--ink-primary)] transition hover:border-[var(--border-strong)] active:scale-95"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-emerald-600 dark:text-emerald-400">
+                      <Check className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
+                      <span className="text-emerald-700 dark:text-emerald-400">
                         {t('contact.copied')}
                       </span>
                     </>

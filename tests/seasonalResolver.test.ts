@@ -141,6 +141,18 @@ describe('URL overrides & 3-layer state precedence', () => {
       urlSearch: '?date=2026-02-17',
     });
     assert.equal(dateSimState.activeSeason, 'tet-nguyen-dan');
-    assert.equal(dateSimState.source, 'auto');
+    assert.equal(dateSimState.source, 'url');
+    assert.equal(dateSimState.isPreview, true);
+
+    // URL ?date takes precedence even when persistedMode is 'off' or a sessionPreview is active
+    const dateOverridesOffAndPreview = resolveSeasonalState({
+      now: new Date('2026-07-10T04:00:00Z'),
+      persistedMode: 'off',
+      sessionPreviewId: 'giang-sinh',
+      urlSearch: '?date=2026-02-17',
+    });
+    assert.equal(dateOverridesOffAndPreview.activeSeason, 'tet-nguyen-dan');
+    assert.equal(dateOverridesOffAndPreview.source, 'url');
+    assert.equal(dateOverridesOffAndPreview.isPreview, true);
   });
 });

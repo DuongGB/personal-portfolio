@@ -8,28 +8,42 @@ const resources = {
   vi: { translation: viTranslations },
 };
 
-const savedLanguage = (typeof window !== 'undefined' && localStorage.getItem('language')) || 'en';
-const initialLng = savedLanguage.startsWith('vi') ? 'vi' : 'en';
+function readStoredLanguage(): string {
+  if (typeof window === 'undefined') return 'en';
+  try {
+    return window.localStorage.getItem('language') || 'en';
+  } catch {
+    return 'en';
+  }
+}
 
-i18n
-  .use(initReactI18next)
-  .init({
-    resources,
-    lng: initialLng,
-    fallbackLng: 'en',
-    interpolation: {
-      escapeValue: false,
-    },
-  });
+function writeStoredLanguage(lang: 'en' | 'vi'): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem('language', lang);
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
+
+const initialLng = readStoredLanguage().startsWith('vi') ? 'vi' : 'en';
+
+i18n.use(initReactI18next).init({
+  resources,
+  lng: initialLng,
+  fallbackLng: 'en',
+  interpolation: {
+    escapeValue: false,
+  },
+});
 
 if (typeof document !== 'undefined') {
   document.documentElement.lang = i18n.language || initialLng;
   i18n.on('languageChanged', (lng) => {
-    const normalized = lng.startsWith('vi') ? 'vi' : 'en';
+    const normalized: 'en' | 'vi' = lng.startsWith('vi') ? 'vi' : 'en';
     document.documentElement.lang = normalized;
-    localStorage.setItem('language', normalized);
+    writeStoredLanguage(normalized);
   });
 }
 
 export default i18n;
-

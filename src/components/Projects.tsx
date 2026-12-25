@@ -10,7 +10,6 @@ import {
   X,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-scroll';
 import { Github } from './icons/CustomSocials';
 import SectionHeader from './SectionHeader';
 import ProjectTopologyPreview from './ProjectTopologyPreview';
@@ -148,15 +147,13 @@ export default function Projects() {
               <span>{t('projects.ctaCv')}</span>
             </a>
 
-            <Link to="contact" smooth duration={450}>
-              <button
-                type="button"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-[0.97]"
-              >
-                <Mail className="h-3.5 w-3.5" />
-                <span>{t('projects.ctaEmail')}</span>
-              </button>
-            </Link>
+            <a
+              href="#contact"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-[0.97]"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              <span>{t('projects.ctaEmail')}</span>
+            </a>
           </div>
         </div>
       </div>
@@ -263,7 +260,7 @@ function ProjectCard({
           <button
             type="button"
             onClick={onSelect}
-            className="inline-flex min-h-[40px] items-center gap-1 text-xs font-semibold text-[var(--accent)] transition hover:opacity-80"
+            className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1 text-xs font-semibold text-[var(--accent)] transition hover:opacity-80"
           >
             <span>{t('projects.deepDive')}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -276,7 +273,7 @@ function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('projects.sourceCode')}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95"
+                className="flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95"
               >
                 <Github className="h-4 w-4" />
               </a>
@@ -287,7 +284,7 @@ function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('projects.liveDemo')}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95"
+                className="flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95"
               >
                 <ExternalLink className="h-4 w-4" />
               </a>

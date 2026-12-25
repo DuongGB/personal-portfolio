@@ -18,7 +18,7 @@
 
   --ink-primary: #141416;
   --ink-secondary: #52525B;
-  --ink-muted: #71717A;
+  --ink-muted: #595962;
 
   --accent: #0F766E;
   --accent-hover: #115E59;
@@ -42,7 +42,7 @@
 
   --ink-primary: #F5F5F7;
   --ink-secondary: #A1A1AA;
-  --ink-muted: #71717A;
+  --ink-muted: #9898A3;
 
   --accent: #2DD4BF;
   --accent-hover: #5EEAD4;
@@ -367,7 +367,7 @@ a {
 
 @keyframes seasonal-rise {
   0% {
-    transform: translate3d(0, 108%, 0) scale(0.92);
+    transform: translate3d(0, 108vh, 0) scale(0.92);
     opacity: 0;
   }
   15% {
@@ -377,7 +377,7 @@ a {
     opacity: var(--p-opacity, 0.52);
   }
   100% {
-    transform: translate3d(var(--p-drift, -20px), -14%, 0) scale(1.04);
+    transform: translate3d(var(--p-drift, -20px), -14vh, 0) scale(1.04);
     opacity: 0;
   }
 }
