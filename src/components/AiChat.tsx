@@ -283,7 +283,7 @@ export default function AiChat() {
     <>
       {isOpen && (
         <div
-          className="ai-chat-panel surface-glass fixed right-4 z-[160] flex w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-[20px] shadow-2xl sm:right-6"
+          className="ai-chat-panel surface-glass fixed right-4 z-[90] flex w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-[20px] shadow-2xl sm:right-6"
           style={{
             bottom: 'max(1.25rem, env(safe-area-inset-bottom))',
             height: 'min(580px, 80dvh)',
@@ -393,7 +393,7 @@ export default function AiChat() {
         onClick={() => setIsOpen(true)}
         aria-label="Open AI chat assistant"
         style={{ bottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
-        className={`fixed right-4 z-[160] flex h-13 w-13 items-center justify-center rounded-2xl bg-[var(--accent)] text-[var(--accent-on)] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] active:scale-95 sm:right-6 ${
+        className={`fixed right-4 z-[90] flex h-13 w-13 items-center justify-center rounded-2xl bg-[var(--accent)] text-[var(--accent-on)] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] active:scale-95 sm:right-6 ${
           isOpen ? 'pointer-events-none scale-0 opacity-0' : 'scale-100 opacity-100'
         }`}
       >

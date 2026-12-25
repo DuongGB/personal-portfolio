@@ -91,7 +91,7 @@ export default function ProjectTopologyPreview({ projectId }: { projectId: strin
   return (
     <div
       aria-hidden="true"
-      className="relative flex h-28 flex-col justify-between overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 px-4 py-3"
+      className="relative flex h-28 shrink-0 flex-col justify-between overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 px-4 py-3"
     >
       <div className="flex items-center justify-between">
         <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]">

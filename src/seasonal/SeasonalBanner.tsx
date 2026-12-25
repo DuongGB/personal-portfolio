@@ -19,7 +19,7 @@ export default function SeasonalBanner() {
       <div
         role="status"
         aria-live="polite"
-        className="inline-flex max-w-full items-center gap-2.5 rounded-full border pl-3.5 pr-1.5 py-1 text-xs sm:text-[13px] font-medium backdrop-blur-md transition-colors"
+        className="inline-flex max-w-full items-center gap-2.5 rounded-2xl border pl-3.5 pr-1.5 py-1.5 text-xs sm:rounded-full sm:py-1 sm:text-[13px] font-medium backdrop-blur-md transition-colors"
         style={{
           background: 'var(--season-banner-bg)',
           borderColor: 'var(--season-banner-border)',
@@ -30,7 +30,7 @@ export default function SeasonalBanner() {
           <SeasonalEmblemIcon eventId={activeEvent.id} className="h-4 w-4" />
         </span>
 
-        <span className="truncate font-semibold leading-snug">
+        <span className="line-clamp-2 sm:truncate font-semibold leading-snug">
           {t(`seasonal.events.${activeEvent.id}.greeting`)}
         </span>
 
@@ -48,7 +48,7 @@ export default function SeasonalBanner() {
           type="button"
           onClick={dismissBanner}
           aria-label={t('seasonal.dismissBanner')}
-          className="flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full opacity-70 transition hover:bg-black/5 hover:opacity-100 active:scale-95 dark:hover:bg-white/10"
+          className="flex h-10 w-10 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full opacity-75 transition hover:bg-black/5 hover:opacity-100 active:scale-95 dark:hover:bg-white/10"
         >
           <X className="h-3.5 w-3.5" />
         </button>

@@ -121,7 +121,7 @@ export function SeasonalHeroArtwork({ eventId }: { eventId: SeasonalEventId }) {
 
           {/* Fine-line Apricot (Hoa Mai) & Peach (Hoa Đào) corner branch */}
           <svg
-            className="pointer-events-none absolute top-14 -right-6 h-56 w-72 sm:top-16 sm:right-2 sm:h-64 sm:w-80 opacity-85 dark:opacity-75"
+            className="pointer-events-none absolute top-14 -right-6 h-56 w-72 sm:top-16 sm:right-2 sm:h-64 sm:w-80 opacity-45 sm:opacity-85 dark:opacity-35 sm:dark:opacity-75"
             viewBox="0 0 320 240"
             fill="none"
             aria-hidden="true"

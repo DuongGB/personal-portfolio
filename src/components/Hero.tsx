@@ -52,7 +52,7 @@ export default function Hero() {
     <section
       id="home"
       ref={heroRef}
-      className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] pt-24 pb-20 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32"
+      className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] pt-24 pb-20 sm:pt-28 sm:pb-24 lg:flex lg:min-h-[100dvh] lg:flex-col lg:justify-center lg:pt-28 lg:pb-20"
     >
       {/* Hero-scoped seasonal artwork, backdrop pattern & lightweight ambient particles */}
       <SeasonalDecorLayer containerRef={heroRef} />
@@ -75,7 +75,7 @@ export default function Hero() {
               Duong Nguyen
             </h1>
 
-            <p className="mt-3 text-base font-medium text-[var(--ink-secondary)] sm:text-lg">
+            <p className="mt-3 text-[15px] font-medium text-[var(--ink-secondary)] sm:text-[15.5px]">
               {t('hero.roleFullstack')}
               <span className="mx-2 text-[var(--border-strong)]">·</span>
               <span className="text-[var(--accent)] font-semibold">{t('hero.roleSpringBoot')}</span>

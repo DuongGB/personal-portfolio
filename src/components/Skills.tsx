@@ -33,41 +33,39 @@ export default function Skills() {
       className="relative border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeader
-            badge={t('skills.badge')}
-            title={t('skills.title')}
-            titleAccent={t('skills.titleAccent')}
-            description={t('skills.description')}
-          />
+        <SectionHeader
+          badge={t('skills.badge')}
+          title={t('skills.title')}
+          titleAccent={t('skills.titleAccent')}
+          description={t('skills.description')}
+        />
 
-          {/* Horizontally Scrollable Category Filter Pills */}
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 md:max-w-md md:flex-wrap md:justify-end md:pb-0">
-            {rawCategories.map((cat) => {
-              const label =
-                cat === 'All' ? t('skills.all') : t(`skills.categories.${cat}`) || cat;
-              const isActive = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  aria-pressed={isActive}
-                  className={`min-h-[44px] sm:min-h-[34px] shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition active:scale-[0.97] ${
-                    isActive
-                      ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
-                      : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
+        {/* Clean Horizontal Category Filter Strip */}
+        <div className="no-scrollbar mt-8 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          {rawCategories.map((cat) => {
+            const label =
+              cat === 'All' ? t('skills.all') : t(`skills.categories.${cat}`) || cat;
+            const isActive = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                aria-pressed={isActive}
+                className={`min-h-[44px] sm:min-h-[34px] shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold transition active:scale-[0.97] ${
+                  isActive
+                    ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Hairline Skills Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {displayedSkills.map((category) => (
             <div
               key={category.category}
