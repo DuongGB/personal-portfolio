@@ -4,6 +4,7 @@ import Hero from '@/components/Hero';
 import Footer from '@/components/Footer';
 import { useTheme } from '@/hooks/useTheme';
 import { SeasonalProvider } from '@/seasonal/SeasonalContext';
+import GlobalSeasonalBackdrop from '@/seasonal/GlobalSeasonalBackdrop';
 
 const About = lazy(() => import('@/components/About'));
 const Skills = lazy(() => import('@/components/Skills'));
@@ -32,7 +33,9 @@ export default function App() {
 
   return (
     <SeasonalProvider>
-      <div className="min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--ink-primary)] font-sans antialiased">
+      <div className="relative min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--ink-primary)] font-sans antialiased">
+        <GlobalSeasonalBackdrop />
+
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[250] focus:rounded-full focus:bg-[var(--ink-primary)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[var(--bg-canvas)]"
@@ -42,7 +45,7 @@ export default function App() {
 
         <Navbar isDark={isDark} toggleTheme={toggleTheme} />
 
-        <main id="main-content">
+        <main id="main-content" className="relative z-10">
           <Hero />
           <Suspense fallback={<SectionLoader />}>
             <About />

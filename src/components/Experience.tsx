@@ -14,7 +14,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] py-20 sm:py-28"
+      className="relative border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/55 py-20 sm:py-28 backdrop-blur-[1px]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
@@ -27,7 +27,7 @@ export default function Experience() {
               description={t('experience.description')}
             />
 
-            <div className="mt-8 rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-5">
+            <div className="surface-card mt-8 p-5">
               <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>{t('experience.impactBadge')}</span>
@@ -48,7 +48,7 @@ export default function Experience() {
                 </div>
 
                 {/* Hairline Card */}
-                <article className="flex-1 rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] sm:p-7">
+                <article className="surface-card flex-1 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] sm:p-7">
                   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
                     <div>
                       <h3 className="text-lg font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-xl">

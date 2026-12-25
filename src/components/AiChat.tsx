@@ -15,6 +15,8 @@ import {
   Mail,
 } from 'lucide-react';
 import { demoResponse, sendMessage, type ChatMessage } from '@/services/geminiService';
+import { useSeasonalTheme } from '@/seasonal/useSeasonalTheme';
+import { SeasonalChatHeaderAccent, SeasonalEmblemIcon } from '@/seasonal/motifs';
 
 interface Suggestion {
   text: string;
@@ -162,23 +164,30 @@ const MessageBubble = React.memo(({ msg }: { msg: ChatMessage }) => {
 });
 MessageBubble.displayName = 'MessageBubble';
 
-function getWelcomeMessage(lang: 'en' | 'vi', hasApiKey: boolean): ChatMessage {
+function getWelcomeMessage(
+  lang: 'en' | 'vi',
+  hasApiKey: boolean,
+  seasonalWish?: string,
+): ChatMessage {
+  const prefix = seasonalWish ? `${seasonalWish} ` : '';
   const text =
     lang === 'vi'
       ? hasApiKey
-        ? 'Xin chào. Tôi là trợ lý AI của Dương, hoạt động bằng Gemini. Bạn có thể hỏi tôi về các dự án, kỹ năng hoặc kinh nghiệm làm việc của cậu ấy.'
-        : 'Xin chào. Tôi là trợ lý AI của Dương ở chế độ demo. Hãy cấu hình VITE_GEMINI_API_KEY để kích hoạt AI trực tuyến. Hiện tại tôi có thể trả lời các thông tin cơ bản về dự án, kỹ năng và kinh nghiệm của Dương.'
+        ? `${prefix}Tôi là trợ lý AI của Dương, hoạt động bằng Gemini. Bạn có thể hỏi tôi về các dự án, kỹ năng hoặc kinh nghiệm làm việc của cậu ấy.`
+        : `${prefix}Tôi là trợ lý AI của Dương ở chế độ demo. Hãy cấu hình VITE_GEMINI_API_KEY để kích hoạt AI trực tuyến. Hiện tại tôi có thể trả lời các thông tin cơ bản về dự án, kỹ năng và kinh nghiệm của Dương.`
       : hasApiKey
-        ? "Hello. I am Duong's AI assistant, powered by Gemini. Ask me anything about his projects, skills, or experience."
-        : "Hello. I am Duong's AI assistant running in demo mode. Set VITE_GEMINI_API_KEY for full online AI responses. I can still tell you about Duong's projects, skills, and experience.";
+        ? `${prefix}I am Duong's AI assistant, powered by Gemini. Ask me anything about his projects, skills, or experience.`
+        : `${prefix}I am Duong's AI assistant running in demo mode. Set VITE_GEMINI_API_KEY for full online AI responses. I can still tell you about Duong's projects, skills, and experience.`;
   return { role: 'model', text };
 }
 
 export default function AiChat() {
   const { t, i18n } = useTranslation();
+  const { activeEvent } = useSeasonalTheme();
   const currentLang: 'en' | 'vi' = (i18n.resolvedLanguage || i18n.language || 'en').startsWith('vi')
     ? 'vi'
     : 'en';
+  const seasonalWish = activeEvent ? t(`seasonal.events.${activeEvent.id}.chatWish`) : undefined;
 
   const [isOpen, setIsOpen] = useState(false);
   const [hasApiKey] = useState<boolean>(Boolean(import.meta.env.VITE_GEMINI_API_KEY));
@@ -204,8 +213,8 @@ export default function AiChat() {
   const displayedHistory = useMemo(() => {
     const langHistory = historyByLang[currentLang];
     if (langHistory.length > 0) return langHistory;
-    return [getWelcomeMessage(currentLang, hasApiKey)];
-  }, [historyByLang, currentLang, hasApiKey]);
+    return [getWelcomeMessage(currentLang, hasApiKey, seasonalWish)];
+  }, [historyByLang, currentLang, hasApiKey, seasonalWish]);
 
   useEffect(() => {
     if (isOpen) {
@@ -239,7 +248,7 @@ export default function AiChat() {
       const baseHistory =
         historyByLang[currentLang].length > 0
           ? historyByLang[currentLang]
-          : [getWelcomeMessage(currentLang, hasApiKey)];
+          : [getWelcomeMessage(currentLang, hasApiKey, seasonalWish)];
       const userMsg: ChatMessage = { role: 'user', text: trimmed };
 
       setHistoryByLang((prev) => ({
@@ -282,7 +291,7 @@ export default function AiChat() {
         setIsLoading(false);
       }
     },
-    [historyByLang, isLoading, currentLang, hasApiKey, t],
+    [historyByLang, isLoading, currentLang, hasApiKey, seasonalWish, t],
   );
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -305,17 +314,36 @@ export default function AiChat() {
             height: 'min(580px, 80dvh)',
           }}
         >
-          {/* Header */}
-          <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 px-5 py-3.5">
-            <div className="flex items-center gap-2.5">
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-on)]">
+          {/* Header (festive seasonal wash + subtle cultural watermark when holiday is active) */}
+          <div
+            className="relative flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/85 px-5 py-3.5"
+            style={activeEvent ? { background: 'var(--season-banner-bg)' } : undefined}
+          >
+            {activeEvent && <SeasonalChatHeaderAccent eventId={activeEvent.id} />}
+            <div className="relative z-10 flex items-center gap-2.5">
+              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-on)] shadow-xs">
                 <Brain className="h-4.5 w-4.5" strokeWidth={1.8} />
-                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-[var(--bg-surface)]" />
+                {activeEvent ? (
+                  <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--accent)] shadow-xs">
+                    <SeasonalEmblemIcon eventId={activeEvent.id} className="h-2.5 w-2.5" />
+                  </span>
+                ) : (
+                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-[var(--bg-surface)]" />
+                )}
               </div>
               <div>
-                <p className="text-[13.5px] font-bold text-[var(--ink-primary)]">
-                  {t('aiChat.title')}
-                </p>
+                <div className="flex items-center gap-1.5">
+                  <p className="text-[13.5px] font-bold text-[var(--ink-primary)]">
+                    {t('aiChat.title')}
+                  </p>
+                  {activeEvent && (
+                    <span className="rounded-full border border-[var(--season-banner-border)] bg-[var(--bg-surface)]/80 px-2 py-0.5 font-mono-tech text-[9.5px] font-semibold text-[var(--season-banner-text)]">
+                      {t('seasonal.chatSeasonTag', {
+                        event: t(`seasonal.events.${activeEvent.id}.shortLabel`),
+                      })}
+                    </span>
+                  )}
+                </div>
                 <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
                   {hasApiKey ? t('aiChat.statusOnline') : t('aiChat.statusOffline')}
                 </p>
@@ -325,7 +353,7 @@ export default function AiChat() {
               type="button"
               onClick={closeChat}
               aria-label="Close chat"
-              className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-[var(--ink-secondary)] transition hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] active:scale-95"
+              className="relative z-10 flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-[var(--ink-secondary)] transition hover:bg-[var(--bg-surface)]/70 hover:text-[var(--ink-primary)] active:scale-95"
             >
               <ChevronDown className="h-5 w-5" strokeWidth={1.8} />
             </button>
@@ -403,7 +431,7 @@ export default function AiChat() {
         </div>
       )}
 
-      {/* Floating Trigger Button */}
+      {/* Floating Trigger Button (wears seasonal crest badge + subtle accent halo during holidays) */}
       <button
         ref={triggerRef}
         type="button"
@@ -413,10 +441,22 @@ export default function AiChat() {
         aria-label="Open AI chat assistant"
         style={{ bottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
         className={`fixed right-4 z-[90] flex h-13 w-13 items-center justify-center rounded-2xl bg-[var(--accent)] text-[var(--accent-on)] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] active:scale-95 sm:right-6 ${
+          activeEvent
+            ? 'ring-2 ring-[var(--season-secondary)]/45 ring-offset-2 ring-offset-[var(--bg-canvas)]'
+            : ''
+        } ${
           isOpen ? 'pointer-events-none scale-0 opacity-0' : 'scale-100 opacity-100'
         }`}
       >
         <Bot className="h-5.5 w-5.5" strokeWidth={1.8} />
+        {activeEvent && (
+          <span
+            aria-hidden="true"
+            className="absolute -right-1.5 -top-1.5 flex h-5.5 w-5.5 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--accent)] shadow-sm"
+          >
+            <SeasonalEmblemIcon eventId={activeEvent.id} className="h-3.5 w-3.5" />
+          </span>
+        )}
       </button>
     </>
   );

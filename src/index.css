@@ -58,6 +58,12 @@
 
 /* ── 1. Tết Nguyên Đán (Lunar New Year: Vermilion & Champagne Gold) ──── */
 html[data-season="tet-nguyen-dan"] {
+  --bg-canvas: #FDF8F3;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F7EEE6;
+  --bg-glass: rgba(253, 248, 243, 0.82);
+  --border-hairline: rgba(185, 28, 28, 0.11);
+  --border-strong: rgba(185, 28, 28, 0.22);
   --accent: #B91C1C;
   --accent-hover: #991B1B;
   --accent-soft: rgba(185, 28, 28, 0.09);
@@ -66,10 +72,17 @@ html[data-season="tet-nguyen-dan"] {
   --season-banner-bg: linear-gradient(90deg, rgba(185, 28, 28, 0.08), rgba(217, 155, 38, 0.11));
   --season-banner-border: rgba(185, 28, 28, 0.22);
   --season-banner-text: #881313;
-  --season-glow: rgba(185, 28, 28, 0.10);
+  --season-glow: rgba(185, 28, 28, 0.11);
+  --season-glow-secondary: rgba(217, 155, 38, 0.12);
 }
 
 html.dark[data-season="tet-nguyen-dan"] {
+  --bg-canvas: #0E0A0A;
+  --bg-surface: #161111;
+  --bg-subtle: #201818;
+  --bg-glass: rgba(18, 12, 12, 0.82);
+  --border-hairline: rgba(251, 191, 36, 0.11);
+  --border-strong: rgba(251, 191, 36, 0.22);
   --accent: #F87171;
   --accent-hover: #FCA5A5;
   --accent-soft: rgba(248, 113, 113, 0.13);
@@ -78,11 +91,18 @@ html.dark[data-season="tet-nguyen-dan"] {
   --season-banner-bg: linear-gradient(90deg, rgba(185, 28, 28, 0.20), rgba(217, 155, 38, 0.16));
   --season-banner-border: rgba(251, 191, 36, 0.28);
   --season-banner-text: #FDE68A;
-  --season-glow: rgba(220, 38, 38, 0.14);
+  --season-glow: rgba(220, 38, 38, 0.15);
+  --season-glow-secondary: rgba(251, 191, 36, 0.12);
 }
 
 /* ── 2. Quốc Khánh 2/9 (Vietnam National Day: Patriotic Crimson & Gold) ─ */
 html[data-season="quoc-khanh"] {
+  --bg-canvas: #FDF8F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F7EFEA;
+  --bg-glass: rgba(253, 248, 246, 0.82);
+  --border-hairline: rgba(190, 18, 30, 0.11);
+  --border-strong: rgba(190, 18, 30, 0.22);
   --accent: #BE121E;
   --accent-hover: #991B1B;
   --accent-soft: rgba(190, 18, 30, 0.09);
@@ -91,10 +111,17 @@ html[data-season="quoc-khanh"] {
   --season-banner-bg: linear-gradient(90deg, rgba(190, 18, 30, 0.09), rgba(234, 179, 8, 0.11));
   --season-banner-border: rgba(190, 18, 30, 0.24);
   --season-banner-text: #881313;
-  --season-glow: rgba(190, 18, 30, 0.10);
+  --season-glow: rgba(190, 18, 30, 0.11);
+  --season-glow-secondary: rgba(234, 179, 8, 0.11);
 }
 
 html.dark[data-season="quoc-khanh"] {
+  --bg-canvas: #0D090A;
+  --bg-surface: #151011;
+  --bg-subtle: #1F1718;
+  --bg-glass: rgba(17, 11, 12, 0.82);
+  --border-hairline: rgba(250, 204, 21, 0.11);
+  --border-strong: rgba(250, 204, 21, 0.22);
   --accent: #F87171;
   --accent-hover: #FCA5A5;
   --accent-soft: rgba(248, 113, 113, 0.13);
@@ -103,11 +130,18 @@ html.dark[data-season="quoc-khanh"] {
   --season-banner-bg: linear-gradient(90deg, rgba(190, 18, 30, 0.22), rgba(234, 179, 8, 0.14));
   --season-banner-border: rgba(250, 204, 21, 0.28);
   --season-banner-text: #FEF08A;
-  --season-glow: rgba(220, 38, 38, 0.14);
+  --season-glow: rgba(220, 38, 38, 0.15);
+  --season-glow-secondary: rgba(250, 204, 21, 0.11);
 }
 
 /* ── 3. Tết Trung Thu (Mid-Autumn: Moonlit Amber & Deep Night Indigo) ── */
 html[data-season="trung-thu"] {
+  --bg-canvas: #FCF9F2;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F5EFE2;
+  --bg-glass: rgba(252, 249, 242, 0.82);
+  --border-hairline: rgba(154, 72, 9, 0.11);
+  --border-strong: rgba(154, 72, 9, 0.22);
   --accent: #9A4809;
   --accent-hover: #78350F;
   --accent-soft: rgba(180, 83, 9, 0.09);
@@ -116,23 +150,37 @@ html[data-season="trung-thu"] {
   --season-banner-bg: linear-gradient(90deg, rgba(30, 58, 138, 0.07), rgba(217, 119, 6, 0.11));
   --season-banner-border: rgba(180, 83, 9, 0.25);
   --season-banner-text: #78350F;
-  --season-glow: rgba(217, 119, 6, 0.11);
+  --season-glow: rgba(217, 119, 6, 0.12);
+  --season-glow-secondary: rgba(30, 58, 138, 0.09);
 }
 
 html.dark[data-season="trung-thu"] {
+  --bg-canvas: #090C14;
+  --bg-surface: #111623;
+  --bg-subtle: #192032;
+  --bg-glass: rgba(11, 15, 26, 0.82);
+  --border-hairline: rgba(251, 191, 36, 0.12);
+  --border-strong: rgba(251, 191, 36, 0.24);
   --accent: #FBBF24;
   --accent-hover: #FCD34D;
   --accent-soft: rgba(251, 191, 36, 0.13);
   --accent-on: #0A0A0C;
   --season-secondary: #93C5FD;
-  --season-banner-bg: linear-gradient(90deg, rgba(30, 58, 138, 0.24), rgba(217, 119, 6, 0.16));
+  --season-banner-bg: linear-gradient(90deg, rgba(30, 58, 138, 0.26), rgba(217, 119, 6, 0.16));
   --season-banner-border: rgba(251, 191, 36, 0.28);
   --season-banner-text: #FDE68A;
-  --season-glow: rgba(245, 158, 11, 0.14);
+  --season-glow: rgba(245, 158, 11, 0.15);
+  --season-glow-secondary: rgba(59, 130, 246, 0.13);
 }
 
 /* ── 4. 30/4 – 1/5 (Reunification & Labor Day: Crimson Rose & Gold) ──── */
 html[data-season="giai-phong-mien-nam"] {
+  --bg-canvas: #FDF8F9;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F7EEF0;
+  --bg-glass: rgba(253, 248, 249, 0.82);
+  --border-hairline: rgba(185, 28, 59, 0.11);
+  --border-strong: rgba(185, 28, 59, 0.22);
   --accent: #B91C3B;
   --accent-hover: #9F1239;
   --accent-soft: rgba(185, 28, 59, 0.09);
@@ -141,10 +189,17 @@ html[data-season="giai-phong-mien-nam"] {
   --season-banner-bg: linear-gradient(90deg, rgba(185, 28, 59, 0.08), rgba(234, 179, 8, 0.10));
   --season-banner-border: rgba(185, 28, 59, 0.22);
   --season-banner-text: #881337;
-  --season-glow: rgba(185, 28, 59, 0.09);
+  --season-glow: rgba(185, 28, 59, 0.10);
+  --season-glow-secondary: rgba(234, 179, 8, 0.10);
 }
 
 html.dark[data-season="giai-phong-mien-nam"] {
+  --bg-canvas: #0D090B;
+  --bg-surface: #151013;
+  --bg-subtle: #1F171C;
+  --bg-glass: rgba(16, 11, 14, 0.82);
+  --border-hairline: rgba(251, 113, 133, 0.12);
+  --border-strong: rgba(251, 113, 133, 0.24);
   --accent: #FB7185;
   --accent-hover: #FDA4AF;
   --accent-soft: rgba(251, 113, 133, 0.13);
@@ -153,11 +208,18 @@ html.dark[data-season="giai-phong-mien-nam"] {
   --season-banner-bg: linear-gradient(90deg, rgba(190, 18, 60, 0.22), rgba(234, 179, 8, 0.14));
   --season-banner-border: rgba(251, 113, 133, 0.28);
   --season-banner-text: #FEF08A;
-  --season-glow: rgba(225, 29, 72, 0.14);
+  --season-glow: rgba(225, 29, 72, 0.15);
+  --season-glow-secondary: rgba(250, 204, 21, 0.10);
 }
 
 /* ── 5. Giỗ Tổ Hùng Vương (Hung Kings' Day: Bronze Lacquer & Antique Gold) */
 html[data-season="gio-to-hung-vuong"] {
+  --bg-canvas: #FBF7F2;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4EDE4;
+  --bg-glass: rgba(251, 247, 242, 0.82);
+  --border-hairline: rgba(154, 52, 18, 0.11);
+  --border-strong: rgba(154, 52, 18, 0.22);
   --accent: #9A3412;
   --accent-hover: #7C2D12;
   --accent-soft: rgba(154, 52, 18, 0.09);
@@ -166,10 +228,17 @@ html[data-season="gio-to-hung-vuong"] {
   --season-banner-bg: linear-gradient(90deg, rgba(154, 52, 18, 0.08), rgba(161, 98, 7, 0.10));
   --season-banner-border: rgba(154, 52, 18, 0.22);
   --season-banner-text: #7C2D12;
-  --season-glow: rgba(154, 52, 18, 0.10);
+  --season-glow: rgba(154, 52, 18, 0.11);
+  --season-glow-secondary: rgba(180, 83, 9, 0.11);
 }
 
 html.dark[data-season="gio-to-hung-vuong"] {
+  --bg-canvas: #0D0B09;
+  --bg-surface: #15120F;
+  --bg-subtle: #201A15;
+  --bg-glass: rgba(16, 13, 10, 0.82);
+  --border-hairline: rgba(251, 146, 60, 0.12);
+  --border-strong: rgba(251, 146, 60, 0.24);
   --accent: #FB923C;
   --accent-hover: #FDBA74;
   --accent-soft: rgba(251, 146, 60, 0.13);
@@ -178,11 +247,18 @@ html.dark[data-season="gio-to-hung-vuong"] {
   --season-banner-bg: linear-gradient(90deg, rgba(154, 52, 18, 0.24), rgba(180, 83, 9, 0.16));
   --season-banner-border: rgba(251, 146, 60, 0.28);
   --season-banner-text: #FDE68A;
-  --season-glow: rgba(234, 88, 12, 0.14);
+  --season-glow: rgba(234, 88, 12, 0.15);
+  --season-glow-secondary: rgba(251, 191, 36, 0.11);
 }
 
 /* ── 6. Giáng Sinh (Christmas: Pine Emerald & Mulled Crimson Hints) ──── */
 html[data-season="giang-sinh"] {
+  --bg-canvas: #F6FAF7;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EBF3EE;
+  --bg-glass: rgba(246, 250, 247, 0.82);
+  --border-hairline: rgba(21, 115, 71, 0.11);
+  --border-strong: rgba(21, 115, 71, 0.22);
   --accent: #157347;
   --accent-hover: #14532D;
   --accent-soft: rgba(21, 115, 71, 0.09);
@@ -191,10 +267,17 @@ html[data-season="giang-sinh"] {
   --season-banner-bg: linear-gradient(90deg, rgba(21, 115, 71, 0.08), rgba(185, 28, 28, 0.07));
   --season-banner-border: rgba(21, 115, 71, 0.22);
   --season-banner-text: #14532D;
-  --season-glow: rgba(21, 115, 71, 0.10);
+  --season-glow: rgba(21, 115, 71, 0.11);
+  --season-glow-secondary: rgba(185, 28, 28, 0.08);
 }
 
 html.dark[data-season="giang-sinh"] {
+  --bg-canvas: #080D0A;
+  --bg-surface: #101713;
+  --bg-subtle: #17211B;
+  --bg-glass: rgba(11, 17, 13, 0.82);
+  --border-hairline: rgba(74, 222, 128, 0.11);
+  --border-strong: rgba(74, 222, 128, 0.22);
   --accent: #4ADE80;
   --accent-hover: #86EFAC;
   --accent-soft: rgba(74, 222, 128, 0.12);
@@ -203,11 +286,18 @@ html.dark[data-season="giang-sinh"] {
   --season-banner-bg: linear-gradient(90deg, rgba(21, 128, 61, 0.22), rgba(185, 28, 28, 0.14));
   --season-banner-border: rgba(74, 222, 128, 0.26);
   --season-banner-text: #BBF7D0;
-  --season-glow: rgba(34, 197, 94, 0.12);
+  --season-glow: rgba(34, 197, 94, 0.13);
+  --season-glow-secondary: rgba(248, 113, 113, 0.10);
 }
 
 /* ── 7. Tết Dương lịch (New Year's Day: Champagne Gold & Slate) ──────── */
 html[data-season="tet-duong-lich"] {
+  --bg-canvas: #FAF8F3;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2EFE6;
+  --bg-glass: rgba(250, 248, 243, 0.82);
+  --border-hairline: rgba(140, 94, 8, 0.11);
+  --border-strong: rgba(140, 94, 8, 0.22);
   --accent: #8C5E08;
   --accent-hover: #6B4605;
   --accent-soft: rgba(140, 94, 8, 0.09);
@@ -216,10 +306,17 @@ html[data-season="tet-duong-lich"] {
   --season-banner-bg: linear-gradient(90deg, rgba(140, 94, 8, 0.08), rgba(51, 65, 85, 0.07));
   --season-banner-border: rgba(140, 94, 8, 0.24);
   --season-banner-text: #6B4605;
-  --season-glow: rgba(180, 130, 34, 0.10);
+  --season-glow: rgba(180, 130, 34, 0.11);
+  --season-glow-secondary: rgba(51, 65, 85, 0.08);
 }
 
 html.dark[data-season="tet-duong-lich"] {
+  --bg-canvas: #0A0B0F;
+  --bg-surface: #12141B;
+  --bg-subtle: #1A1D27;
+  --bg-glass: rgba(13, 15, 21, 0.82);
+  --border-hairline: rgba(245, 196, 81, 0.11);
+  --border-strong: rgba(245, 196, 81, 0.22);
   --accent: #F5C451;
   --accent-hover: #FDE08D;
   --accent-soft: rgba(245, 196, 81, 0.13);
@@ -228,7 +325,8 @@ html.dark[data-season="tet-duong-lich"] {
   --season-banner-bg: linear-gradient(90deg, rgba(180, 130, 34, 0.20), rgba(51, 65, 85, 0.22));
   --season-banner-border: rgba(245, 196, 81, 0.28);
   --season-banner-text: #FEF3C7;
-  --season-glow: rgba(245, 196, 81, 0.13);
+  --season-glow: rgba(245, 196, 81, 0.14);
+  --season-glow-secondary: rgba(148, 163, 184, 0.10);
 }
 
 /* ── Base Document & Typography ──────────────────────────────────────── */

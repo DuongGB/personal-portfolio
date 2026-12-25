@@ -23,7 +23,7 @@ export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-20 sm:py-28"
+      className="relative border-b border-[var(--border-hairline)] bg-transparent py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader

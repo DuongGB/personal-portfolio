@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import {
@@ -29,7 +28,6 @@ const SOCIAL_LINKS = [
 
 export default function Hero() {
   const { t } = useTranslation();
-  const heroRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const archStack = [
@@ -50,11 +48,10 @@ export default function Hero() {
   return (
     <section
       id="home"
-      ref={heroRef}
-      className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] pt-24 pb-20 sm:pt-28 sm:pb-24 lg:flex lg:min-h-[100dvh] lg:flex-col lg:justify-center lg:pt-28 lg:pb-20"
+      className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-transparent pt-24 pb-20 sm:pt-28 sm:pb-24 lg:flex lg:min-h-[100dvh] lg:flex-col lg:justify-center lg:pt-28 lg:pb-20"
     >
-      {/* Hero-scoped seasonal artwork, backdrop pattern & lightweight ambient particles */}
-      <SeasonalDecorLayer containerRef={heroRef} />
+      {/* Hero-scoped bespoke cultural SVG corner artwork */}
+      <SeasonalDecorLayer />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* In-flow frosted seasonal greeting ribbon (renders only during active holiday) */}

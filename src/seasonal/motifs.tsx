@@ -108,78 +108,59 @@ export function SeasonalHeroArtwork({ eventId }: { eventId: SeasonalEventId }) {
   switch (eventId) {
     case 'tet-nguyen-dan':
       return (
-        <>
-          {/* Subtle Vietnamese geometric window-lattice pattern in upper-right backdrop */}
-          <svg
-            className="pointer-events-none absolute -top-4 right-0 h-80 w-80 opacity-[0.06] dark:opacity-[0.08]"
-            viewBox="0 0 240 240"
-            fill="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <pattern id="tet-lattice" width="48" height="48" patternUnits="userSpaceOnUse">
-                <rect x="4" y="4" width="40" height="40" stroke="var(--accent)" strokeWidth="1" />
-                <rect x="12" y="12" width="24" height="24" stroke="var(--season-secondary)" strokeWidth="0.9" />
-                <path d="M24 4V44M4 24H44" stroke="var(--accent)" strokeWidth="0.7" />
-              </pattern>
-            </defs>
-            <rect width="240" height="240" fill="url(#tet-lattice)" />
-          </svg>
-
-          {/* Fine-line Apricot (Hoa Mai) & Peach (Hoa Đào) corner branch */}
-          <svg
-            className="pointer-events-none absolute top-14 -right-6 h-56 w-72 sm:top-16 sm:right-2 sm:h-64 sm:w-80 opacity-45 sm:opacity-85 dark:opacity-35 sm:dark:opacity-75"
-            viewBox="0 0 320 240"
-            fill="none"
-            aria-hidden="true"
-          >
-            {/* Delicate ink branches */}
-            <path
-              d="M320 18C268 36 226 62 174 96M248 48C226 30 198 24 176 28M210 72C194 98 176 116 146 130M276 34C266 58 258 76 238 92"
-              stroke="var(--ink-secondary)"
-              strokeOpacity="0.34"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            {/* Hoa Mai (golden apricot blossoms) */}
-            <g transform="translate(248, 46)">
-              <circle cx="0" cy="-7" r="5" fill="#F59E0B" />
-              <circle cx="6.7" cy="-2.2" r="5" fill="#FBBF24" />
-              <circle cx="4.1" cy="5.7" r="5" fill="#F59E0B" />
-              <circle cx="-4.1" cy="5.7" r="5" fill="#FBBF24" />
-              <circle cx="-6.7" cy="-2.2" r="5" fill="#F59E0B" />
-              <circle cx="0" cy="0" r="2.6" fill="#92400E" />
-            </g>
-            <g transform="translate(292, 26) scale(0.78)">
-              <circle cx="0" cy="-7" r="5" fill="#FBBF24" />
-              <circle cx="6.7" cy="-2.2" r="5" fill="#F59E0B" />
-              <circle cx="4.1" cy="5.7" r="5" fill="#FBBF24" />
-              <circle cx="-4.1" cy="5.7" r="5" fill="#F59E0B" />
-              <circle cx="-6.7" cy="-2.2" r="5" fill="#FBBF24" />
-              <circle cx="0" cy="0" r="2.5" fill="#92400E" />
-            </g>
-            {/* Hoa Đào (peach blossoms) */}
-            <g transform="translate(178, 94) scale(0.92)">
-              <circle cx="0" cy="-7" r="5" fill="#F43F5E" />
-              <circle cx="6.7" cy="-2.2" r="5" fill="#FB7185" />
-              <circle cx="4.1" cy="5.7" r="5" fill="#F43F5E" />
-              <circle cx="-4.1" cy="5.7" r="5" fill="#FB7185" />
-              <circle cx="-6.7" cy="-2.2" r="5" fill="#F43F5E" />
-              <circle cx="0" cy="0" r="2.5" fill="#FDE047" />
-            </g>
-            <g transform="translate(238, 92) scale(0.68)">
-              <circle cx="0" cy="-7" r="5" fill="#FB7185" />
-              <circle cx="6.7" cy="-2.2" r="5" fill="#FDA4AF" />
-              <circle cx="4.1" cy="5.7" r="5" fill="#FB7185" />
-              <circle cx="-4.1" cy="5.7" r="5" fill="#FDA4AF" />
-              <circle cx="-6.7" cy="-2.2" r="5" fill="#FB7185" />
-              <circle cx="0" cy="0" r="2.4" fill="#FDE047" />
-            </g>
-            {/* Tiny buds */}
-            <circle cx="150" cy="128" r="3.2" fill="#F59E0B" opacity="0.85" />
-            <circle cx="182" cy="28" r="2.8" fill="#FB7185" opacity="0.85" />
-          </svg>
-        </>
+        /* Fine-line Apricot (Hoa Mai) & Peach (Hoa Đào) corner branch */
+        <svg
+          className="pointer-events-none absolute top-14 -right-6 h-56 w-72 sm:top-16 sm:right-2 sm:h-64 sm:w-80 opacity-45 sm:opacity-85 dark:opacity-35 sm:dark:opacity-75"
+          viewBox="0 0 320 240"
+          fill="none"
+          aria-hidden="true"
+        >
+          {/* Delicate ink branches */}
+          <path
+            d="M320 18C268 36 226 62 174 96M248 48C226 30 198 24 176 28M210 72C194 98 176 116 146 130M276 34C266 58 258 76 238 92"
+            stroke="var(--ink-secondary)"
+            strokeOpacity="0.34"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          {/* Hoa Mai (golden apricot blossoms) */}
+          <g transform="translate(248, 46)">
+            <circle cx="0" cy="-7" r="5" fill="#F59E0B" />
+            <circle cx="6.7" cy="-2.2" r="5" fill="#FBBF24" />
+            <circle cx="4.1" cy="5.7" r="5" fill="#F59E0B" />
+            <circle cx="-4.1" cy="5.7" r="5" fill="#FBBF24" />
+            <circle cx="-6.7" cy="-2.2" r="5" fill="#F59E0B" />
+            <circle cx="0" cy="0" r="2.6" fill="#92400E" />
+          </g>
+          <g transform="translate(292, 26) scale(0.78)">
+            <circle cx="0" cy="-7" r="5" fill="#FBBF24" />
+            <circle cx="6.7" cy="-2.2" r="5" fill="#F59E0B" />
+            <circle cx="4.1" cy="5.7" r="5" fill="#FBBF24" />
+            <circle cx="-4.1" cy="5.7" r="5" fill="#F59E0B" />
+            <circle cx="-6.7" cy="-2.2" r="5" fill="#FBBF24" />
+            <circle cx="0" cy="0" r="2.5" fill="#92400E" />
+          </g>
+          {/* Hoa Đào (peach blossoms) */}
+          <g transform="translate(178, 94) scale(0.92)">
+            <circle cx="0" cy="-7" r="5" fill="#F43F5E" />
+            <circle cx="6.7" cy="-2.2" r="5" fill="#FB7185" />
+            <circle cx="4.1" cy="5.7" r="5" fill="#F43F5E" />
+            <circle cx="-4.1" cy="5.7" r="5" fill="#FB7185" />
+            <circle cx="-6.7" cy="-2.2" r="5" fill="#F43F5E" />
+            <circle cx="0" cy="0" r="2.5" fill="#FDE047" />
+          </g>
+          <g transform="translate(238, 92) scale(0.68)">
+            <circle cx="0" cy="-7" r="5" fill="#FB7185" />
+            <circle cx="6.7" cy="-2.2" r="5" fill="#FDA4AF" />
+            <circle cx="4.1" cy="5.7" r="5" fill="#FB7185" />
+            <circle cx="-4.1" cy="5.7" r="5" fill="#FDA4AF" />
+            <circle cx="-6.7" cy="-2.2" r="5" fill="#FB7185" />
+            <circle cx="0" cy="0" r="2.4" fill="#FDE047" />
+          </g>
+          {/* Tiny buds */}
+          <circle cx="150" cy="128" r="3.2" fill="#F59E0B" opacity="0.85" />
+          <circle cx="182" cy="28" r="2.8" fill="#FB7185" opacity="0.85" />
+        </svg>
       );
 
     case 'quoc-khanh':
@@ -354,4 +335,157 @@ export function SeasonalHeroArtwork({ eventId }: { eventId: SeasonalEventId }) {
         </svg>
       );
   }
+}
+
+/**
+ * Ultra-subtle full-page repeating cultural SVG pattern rendered on the fixed global backdrop.
+ * Kept at low opacity (3.5%–6%) so text and cards stay crystal-clear across every section.
+ */
+export function SeasonalPagePattern({ eventId }: { eventId: SeasonalEventId }) {
+  const patternId = `seasonal-page-pattern-${eventId}`;
+
+  return (
+    <svg
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.045] dark:opacity-[0.06]"
+      aria-hidden="true"
+    >
+      <defs>
+        {eventId === 'tet-nguyen-dan' && (
+          <pattern id={patternId} width="96" height="96" patternUnits="userSpaceOnUse">
+            <rect x="8" y="8" width="80" height="80" fill="none" stroke="var(--accent)" strokeWidth="0.9" />
+            <rect x="20" y="20" width="56" height="56" fill="none" stroke="var(--season-secondary)" strokeWidth="0.8" />
+            <path d="M48 8V88M8 48H88" stroke="var(--accent)" strokeWidth="0.6" opacity="0.7" />
+            <circle cx="48" cy="48" r="6" fill="none" stroke="var(--season-secondary)" strokeWidth="0.9" />
+          </pattern>
+        )}
+
+        {eventId === 'quoc-khanh' && (
+          <pattern id={patternId} width="120" height="120" patternUnits="userSpaceOnUse">
+            <path d="M0 120L120 0" stroke="var(--accent)" strokeWidth="0.7" opacity="0.6" />
+            <polygon
+              points="60,34 65,50 82,50 68,60 73,76 60,66 47,76 52,60 38,50 55,50"
+              fill="none"
+              stroke="var(--season-secondary)"
+              strokeWidth="1.1"
+            />
+          </pattern>
+        )}
+
+        {eventId === 'trung-thu' && (
+          <pattern id={patternId} width="120" height="120" patternUnits="userSpaceOnUse">
+            <circle cx="60" cy="60" r="24" fill="none" stroke="var(--accent)" strokeWidth="0.9" />
+            <circle cx="60" cy="60" r="34" fill="none" stroke="var(--season-secondary)" strokeWidth="0.7" strokeDasharray="3 5" />
+            <path d="M16 92C28 84 42 84 54 92C66 100 80 100 92 92" fill="none" stroke="var(--accent)" strokeWidth="0.8" />
+          </pattern>
+        )}
+
+        {eventId === 'giai-phong-mien-nam' && (
+          <pattern id={patternId} width="112" height="112" patternUnits="userSpaceOnUse">
+            <path d="M0 56H112" stroke="var(--accent)" strokeWidth="0.6" strokeDasharray="4 8" />
+            <polygon
+              points="56,22 60,34 73,34 63,41 66,53 56,46 46,53 49,41 39,34 52,34"
+              fill="none"
+              stroke="var(--season-secondary)"
+              strokeWidth="1"
+            />
+            <path d="M22 86C42 74 70 74 90 86" fill="none" stroke="var(--accent)" strokeWidth="0.9" />
+          </pattern>
+        )}
+
+        {eventId === 'gio-to-hung-vuong' && (
+          <pattern id={patternId} width="128" height="128" patternUnits="userSpaceOnUse">
+            <circle cx="64" cy="64" r="46" fill="none" stroke="var(--accent)" strokeWidth="0.9" />
+            <circle cx="64" cy="64" r="30" fill="none" stroke="var(--season-secondary)" strokeWidth="0.8" strokeDasharray="3 4" />
+            <circle cx="64" cy="64" r="10" fill="none" stroke="var(--accent)" strokeWidth="0.9" />
+            <path d="M64 18V34M64 94V110M18 64H34M94 64H110" stroke="var(--accent)" strokeWidth="0.9" />
+          </pattern>
+        )}
+
+        {eventId === 'giang-sinh' && (
+          <pattern id={patternId} width="104" height="104" patternUnits="userSpaceOnUse">
+            <g transform="translate(52,52)" stroke="var(--accent)" strokeWidth="0.9">
+              <path d="M0 -18V18M-15.6 -9L15.6 9M15.6 -9L-15.6 9" strokeLinecap="round" />
+              <circle cx="0" cy="0" r="4" fill="none" stroke="var(--season-secondary)" />
+            </g>
+            <circle cx="14" cy="18" r="2" fill="var(--accent)" opacity="0.65" />
+            <circle cx="88" cy="84" r="1.8" fill="var(--season-secondary)" opacity="0.65" />
+          </pattern>
+        )}
+
+        {eventId === 'tet-duong-lich' && (
+          <pattern id={patternId} width="112" height="112" patternUnits="userSpaceOnUse">
+            <path
+              d="M56 26L59 53L86 56L59 59L56 86L53 59L26 56L53 53L56 26Z"
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="0.9"
+            />
+            <circle cx="18" cy="22" r="1.8" fill="var(--season-secondary)" />
+            <circle cx="94" cy="90" r="1.8" fill="var(--accent)" />
+          </pattern>
+        )}
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${patternId})`} />
+    </svg>
+  );
+}
+
+/**
+ * Refined hairline garland & subtle corner flourish rendered inside the frosted Navbar.
+ */
+export function SeasonalNavbarAccent({ eventId }: { eventId: SeasonalEventId }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden rounded-none sm:rounded-full"
+    >
+      {/* Luminous seasonal top hairline accent thread */}
+      <div
+        className="absolute inset-x-0 top-0 h-[2px] opacity-85"
+        style={{
+          background:
+            'linear-gradient(90deg, transparent 4%, var(--accent) 28%, var(--season-secondary) 50%, var(--accent) 72%, transparent 96%)',
+        }}
+      />
+
+      {/* Subtle warm tint sheen inside frosted bar */}
+      <div
+        className="absolute inset-0 opacity-45"
+        style={{
+          background: 'var(--season-banner-bg)',
+        }}
+      />
+
+      {/* Delicate desktop edge accent motif (right shoulder, clear of text/buttons) */}
+      <div className="hidden lg:block absolute -right-1 top-1/2 -translate-y-1/2 opacity-20 text-[var(--accent)]">
+        <SeasonalEmblemIcon eventId={eventId} className="h-12 w-12" />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Tasteful miniature cultural motif tucked in the upper-right of the AI Chatbot panel header.
+ */
+export function SeasonalChatHeaderAccent({ eventId }: { eventId: SeasonalEventId }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      {/* Soft top festive hairline inside chat panel */}
+      <div
+        className="absolute inset-x-0 top-0 h-[2px] opacity-85"
+        style={{
+          background:
+            'linear-gradient(90deg, var(--accent), var(--season-secondary), var(--accent))',
+        }}
+      />
+
+      {/* Delicate right-corner emblem watermark behind header */}
+      <div className="absolute -right-2 -top-2 opacity-[0.16] text-[var(--accent)]">
+        <SeasonalEmblemIcon eventId={eventId} className="h-16 w-16" />
+      </div>
+    </div>
+  );
 }

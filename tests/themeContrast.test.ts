@@ -124,12 +124,27 @@ describe('Cupertino Minimalist & 16 Seasonal Token Contrast (WCAG AA)', () => {
         ['light', lightSeason],
         ['dark', darkSeason],
       ] as const) {
+        const inkOnCanvas = contrastRatio(tokens['--ink-primary'], tokens['--bg-canvas']);
+        const secondaryOnCanvas = contrastRatio(tokens['--ink-secondary'], tokens['--bg-canvas']);
+        const mutedOnSubtle = contrastRatio(tokens['--ink-muted'], tokens['--bg-subtle']);
         const accentOnCanvas = contrastRatio(tokens['--accent'], tokens['--bg-canvas']);
         const accentOnSurface = contrastRatio(tokens['--accent'], tokens['--bg-surface']);
         const accentOnSubtle = contrastRatio(tokens['--accent'], tokens['--bg-subtle']);
         const textOnAccent = contrastRatio(tokens['--accent-on'], tokens['--accent']);
         const bannerText = contrastRatio(tokens['--season-banner-text'], tokens['--bg-surface']);
 
+        assert.ok(
+          inkOnCanvas >= 7.0,
+          `${event.id} (${modeName}) --ink-primary on tinted --bg-canvas = ${inkOnCanvas.toFixed(2)} (< 7.0)`,
+        );
+        assert.ok(
+          secondaryOnCanvas >= 4.5,
+          `${event.id} (${modeName}) --ink-secondary on tinted --bg-canvas = ${secondaryOnCanvas.toFixed(2)} (< 4.5)`,
+        );
+        assert.ok(
+          mutedOnSubtle >= 4.5,
+          `${event.id} (${modeName}) --ink-muted on tinted --bg-subtle = ${mutedOnSubtle.toFixed(2)} (< 4.5)`,
+        );
         assert.ok(
           accentOnCanvas >= 4.5,
           `${event.id} (${modeName}) --accent on --bg-canvas = ${accentOnCanvas.toFixed(2)} (< 4.5)`,

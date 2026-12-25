@@ -21,14 +21,43 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-14 text-[var(--ink-primary)]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <footer className="relative z-10 overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/75 py-14 text-[var(--ink-primary)] backdrop-blur-sm">
+      {activeEvent && (
+        <>
+          {/* Matching top festive hairline thread */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-80"
+            style={{
+              background:
+                'linear-gradient(90deg, transparent 5%, var(--accent) 30%, var(--season-secondary) 50%, var(--accent) 70%, transparent 95%)',
+            }}
+          />
+          {/* Subtle decorative corner watermark in Footer */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-6 right-6 opacity-[0.08] text-[var(--accent)]"
+          >
+            <SeasonalEmblemIcon eventId={activeEvent.id} className="h-32 w-32" />
+          </div>
+        </>
+      )}
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center justify-between gap-8 border-b border-[var(--border-hairline)] pb-10 md:grid-cols-12">
           {/* Brand Info */}
           <div className="space-y-2.5 md:col-span-5">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ink-primary)] font-mono-tech text-[11px] font-bold text-[var(--bg-canvas)]">
+              <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ink-primary)] font-mono-tech text-[11px] font-bold text-[var(--bg-canvas)]">
                 DN
+                {activeEvent && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--accent)] text-white ring-2 ring-[var(--bg-surface)]"
+                  >
+                    <SeasonalEmblemIcon eventId={activeEvent.id} className="h-2.5 w-2.5" monochrome />
+                  </span>
+                )}
               </span>
               <span className="text-[15px] font-bold tracking-tight text-[var(--ink-primary)]">
                 Duong<span className="text-[var(--accent)]">.dev</span>

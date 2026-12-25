@@ -30,7 +30,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] py-20 sm:py-28"
+      className="relative border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/55 py-20 sm:py-28 backdrop-blur-[1px]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -69,7 +69,7 @@ export default function Skills() {
           {displayedSkills.map((category) => (
             <div
               key={category.category}
-              className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
+              className="surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
             >
               <div className="flex items-center gap-3 border-b border-[var(--border-hairline)] pb-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">

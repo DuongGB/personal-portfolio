@@ -85,7 +85,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative bg-[var(--bg-surface)] py-20 sm:py-28"
+      className="relative bg-[var(--bg-surface)]/55 py-20 sm:py-28 backdrop-blur-[1px]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -99,7 +99,7 @@ export default function Contact() {
           {/* Left Column: Direct Outreach & Channels (5 cols) */}
           <div className="space-y-5 lg:col-span-5">
             {/* Fast-Track Card */}
-            <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-6 sm:p-7 space-y-5">
+            <div className="surface-card p-6 sm:p-7 space-y-5">
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3.5">
                 <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
                   <Sparkles className="h-3.5 w-3.5" />
@@ -169,7 +169,7 @@ export default function Contact() {
             </div>
 
             {/* Direct Info */}
-            <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-5 space-y-2">
+            <div className="surface-card p-5 space-y-2">
               {contactInfo.map((info) => {
                 const content = (
                   <>
@@ -224,7 +224,7 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Contact Form (7 cols) */}
-          <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-6 sm:p-8 lg:col-span-7">
+          <div className="surface-card p-6 sm:p-8 lg:col-span-7">
             {submitted ? (
               <div className="py-12 text-center space-y-4">
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">

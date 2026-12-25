@@ -45,6 +45,15 @@ export default function SeasonalSwitcher({ compact = false }: SeasonalSwitcherPr
           type="button"
           aria-label={t('seasonal.sheetTitle')}
           title={t('seasonal.sheetTitle')}
+          style={
+            activeEvent
+              ? {
+                  background: 'var(--season-banner-bg)',
+                  borderColor: 'var(--season-banner-border)',
+                  color: 'var(--season-banner-text)',
+                }
+              : undefined
+          }
           className={
             compact
               ? 'relative flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-primary)] transition hover:border-[var(--border-strong)] active:scale-95'

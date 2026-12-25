@@ -7,6 +7,8 @@ import { useScrollSpy } from '@/hooks/useScrollSpy';
 import { CV_URL, NAV_LINKS } from '@/utils/data';
 import { cn } from '@/utils';
 import SeasonalSwitcher from '@/seasonal/SeasonalSwitcher';
+import { useSeasonalTheme } from '@/seasonal/useSeasonalTheme';
+import { SeasonalEmblemIcon, SeasonalNavbarAccent } from '@/seasonal/motifs';
 import LanguageSwitcher from './LanguageSwitcher';
 
 const SECTION_IDS = NAV_LINKS.map((link) => link.target);
@@ -20,6 +22,7 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { t } = useTranslation();
+  const { activeEvent } = useSeasonalTheme();
   const activeSection = useScrollSpy(SECTION_IDS, 96);
 
   useEffect(() => {
@@ -41,14 +44,25 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
             : 'shadow-[0_2px_12px_-6px_rgba(20,20,22,0.06)] dark:shadow-none',
         )}
       >
-        <div className="flex items-center justify-between gap-2">
+        {/* Festive hairline garland & subtle seasonal wash inside frosted Navbar */}
+        {activeEvent && <SeasonalNavbarAccent eventId={activeEvent.id} />}
+
+        <div className="relative z-10 flex items-center justify-between gap-2">
           {/* Brand Monogram + Wordmark */}
           <a
             href="#home"
             className="flex min-h-[44px] items-center gap-2.5 rounded-full pr-1 transition-transform active:scale-95 sm:min-h-0"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ink-primary)] text-[11px] font-mono-tech font-bold tracking-tight text-[var(--bg-canvas)]">
+            <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--ink-primary)] text-[11px] font-mono-tech font-bold tracking-tight text-[var(--bg-canvas)]">
               DN
+              {activeEvent && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--accent)] text-white ring-2 ring-[var(--bg-surface)]"
+                >
+                  <SeasonalEmblemIcon eventId={activeEvent.id} className="h-2.5 w-2.5" monochrome />
+                </span>
+              )}
             </span>
             <span className="text-[15px] font-bold tracking-tight text-[var(--ink-primary)]">
               Duong<span className="text-[var(--accent)]">.dev</span>
@@ -134,10 +148,21 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
                   </div>
 
                   {/* Sheet Header */}
-                  <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-3.5">
-                    <Dialog.Title className="text-sm font-bold tracking-tight text-[var(--ink-primary)]">
-                      Duong<span className="text-[var(--accent)]">.dev</span>
-                    </Dialog.Title>
+                  <div
+                    className="relative flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-3.5"
+                    style={activeEvent ? { background: 'var(--season-banner-bg)' } : undefined}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Dialog.Title className="text-sm font-bold tracking-tight text-[var(--ink-primary)]">
+                        Duong<span className="text-[var(--accent)]">.dev</span>
+                      </Dialog.Title>
+                      {activeEvent && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[var(--season-banner-border)] bg-[var(--bg-surface)]/80 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[var(--accent)]">
+                          <SeasonalEmblemIcon eventId={activeEvent.id} className="h-3 w-3" />
+                          <span>{t(`seasonal.events.${activeEvent.id}.shortLabel`)}</span>
+                        </span>
+                      )}
+                    </div>
                     <Dialog.Description className="sr-only">
                       Main navigation, language, and appearance controls
                     </Dialog.Description>

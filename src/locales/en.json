@@ -221,51 +221,59 @@
     "modeOffDesc": "Keep pure minimalist styling year-round",
     "previewHeading": "Preview Major Holidays",
     "motionLabel": "Ambient Animations",
-    "motionDesc": "Subtle petals, lanterns, or snow in Hero",
+    "motionDesc": "Subtle petals, lanterns, or snow across the page",
     "dismissBanner": "Dismiss holiday banner",
     "activeFooterNote": "Seasonal theme · {{event}}",
+    "chatSeasonTag": "{{event}} Edition",
     "events": {
       "tet-nguyen-dan": {
         "name": "Lunar New Year (Tết)",
         "shortLabel": "Tết",
         "dateLabel": "23/12 – 10/01 Lunar",
-        "greeting": "Happy Lunar New Year · Wishing you health, clarity, and prosperity"
+        "greeting": "Happy Lunar New Year · Wishing you health, clarity, and prosperity",
+        "chatWish": "Happy Lunar New Year!"
       },
       "quoc-khanh": {
         "name": "Vietnam National Day",
         "shortLabel": "Sep 2",
         "dateLabel": "Aug 29 – Sep 4",
-        "greeting": "Celebrating Vietnam National Day (September 2)"
+        "greeting": "Celebrating Vietnam National Day (September 2)",
+        "chatWish": "Happy Vietnam National Day (Sep 2)!"
       },
       "trung-thu": {
         "name": "Mid-Autumn Festival",
         "shortLabel": "Mid-Autumn",
         "dateLabel": "10/08 – 16/08 Lunar",
-        "greeting": "Warm Mid-Autumn Festival · Reunion under the harvest moon"
+        "greeting": "Warm Mid-Autumn Festival · Reunion under the harvest moon",
+        "chatWish": "Happy Mid-Autumn Festival!"
       },
       "giai-phong-mien-nam": {
         "name": "Reunification & Labor Day",
         "shortLabel": "Apr 30",
         "dateLabel": "Apr 27 – May 2",
-        "greeting": "Honoring Reunification Day (Apr 30) & International Workers' Day (May 1)"
+        "greeting": "Honoring Reunification Day (Apr 30) & International Workers' Day (May 1)",
+        "chatWish": "Happy Apr 30 – May 1 holiday!"
       },
       "gio-to-hung-vuong": {
         "name": "Hung Kings' Commemoration",
         "shortLabel": "Hung Kings",
         "dateLabel": "08/03 – 10/03 Lunar",
-        "greeting": "Remembering the Hung Kings · Honoring Vietnamese heritage"
+        "greeting": "Remembering the Hung Kings · Honoring Vietnamese heritage",
+        "chatWish": "Honoring Hung Kings' Commemoration Day!"
       },
       "giang-sinh": {
         "name": "Christmas Season",
         "shortLabel": "Christmas",
         "dateLabel": "Dec 18 – Dec 26",
-        "greeting": "Season's Greetings · Wishing you a peaceful and joyful Christmas"
+        "greeting": "Season's Greetings · Wishing you a peaceful and joyful Christmas",
+        "chatWish": "Merry Christmas!"
       },
       "tet-duong-lich": {
         "name": "New Year's Day",
         "shortLabel": "New Year",
         "dateLabel": "Dec 30 – Jan 2",
-        "greeting": "Happy New Year · Fresh energy for bold projects ahead"
+        "greeting": "Happy New Year · Fresh energy for bold projects ahead",
+        "chatWish": "Happy New Year!"
       }
     }
   }
