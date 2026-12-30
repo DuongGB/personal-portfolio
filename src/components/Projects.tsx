@@ -6,6 +6,7 @@ import {
   Download,
   ExternalLink,
   Mail,
+  Play,
   Sparkles,
   Workflow,
   X,
@@ -17,6 +18,10 @@ import ProjectTopologyPreview from './ProjectTopologyPreview';
 import { CV_URL, getProjects } from '@/utils/data';
 import type { Project } from '@/types';
 
+function hasAIIntegration(project: Project) {
+  return project.techStack.some((tech) => /openai|\bai\b|gemini|prophet|bedrock/i.test(tech));
+}
+
 export default function Projects() {
   const { t, i18n } = useTranslation();
   const currentLang = (i18n.resolvedLanguage || i18n.language || 'en').startsWith('vi')
@@ -24,13 +29,10 @@ export default function Projects() {
     : 'en';
 
   const projectsList = useMemo(() => getProjects(currentLang), [currentLang]);
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [selection, setSelection] = useState<{ id: string; playDemo: boolean } | null>(null);
   const [activeFilter, setActiveFilter] = useState<string>('All');
 
-  const selectedProject = useMemo(() => {
-    if (!selectedProjectId) return null;
-    return projectsList.find((p) => p.id === selectedProjectId) ?? null;
-  }, [selectedProjectId, projectsList]);
+  const selectedProject = projectsList.find((p) => p.id === selection?.id) ?? null;
 
   const filterTabs = [
     { label: t('projects.all'), key: 'All' },
@@ -45,20 +47,12 @@ export default function Projects() {
       return projectsList.filter((p) =>
         p.techStack.some(
           (tech) =>
-            tech.toLowerCase().includes('spring') || tech.toLowerCase().includes('java'),
+            /spring|java|postgresql/i.test(tech),
         ),
       );
     }
     if (activeFilter === 'AI') {
-      return projectsList.filter((p) =>
-        p.techStack.some(
-          (tech) =>
-            tech.toLowerCase().includes('gemini') ||
-            tech.toLowerCase().includes('ai') ||
-            tech.toLowerCase().includes('prophet') ||
-            tech.toLowerCase().includes('bedrock'),
-        ),
-      );
+      return projectsList.filter(hasAIIntegration);
     }
     if (activeFilter === 'Realtime') {
       return projectsList.filter((p) =>
@@ -116,7 +110,8 @@ export default function Projects() {
               key={project.id}
               project={project}
               index={index}
-              onSelect={() => setSelectedProjectId(project.id)}
+              onSelect={() => setSelection({ id: project.id, playDemo: false })}
+              onPlay={() => setSelection({ id: project.id, playDemo: true })}
             />
           ))}
         </div>
@@ -160,7 +155,8 @@ export default function Projects() {
       {/* Radix Accessible Dialog (Desktop Centered Modal / Mobile iOS Bottom Sheet) */}
       <ProjectDetailSheet
         project={selectedProject}
-        onClose={() => setSelectedProjectId(null)}
+        playDemo={selection?.playDemo ?? false}
+        onClose={() => setSelection(null)}
       />
     </section>
   );
@@ -170,26 +166,38 @@ function ProjectCard({
   project,
   index,
   onSelect,
+  onPlay,
 }: {
   project: Project;
   index: number;
   onSelect: () => void;
+  onPlay: () => void;
 }) {
   const { t } = useTranslation();
-  const hasAI = project.techStack.some(
-    (tech) =>
-      tech.toLowerCase().includes('gemini') ||
-      tech.toLowerCase().includes('prophet') ||
-      tech.toLowerCase().includes('bedrock'),
-  );
+  const hasAI = hasAIIntegration(project);
 
   const visibleFeatures = project.features.slice(0, 3);
   const remainingFeatures = Math.max(0, project.features.length - visibleFeatures.length);
 
   return (
     <article className="surface-card group flex h-full flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)]">
-      {/* Architecture Topology Visual Strip */}
-      <ProjectTopologyPreview projectId={project.id} />
+      {project.demo ? (
+        <button
+          type="button"
+          onClick={onPlay}
+          aria-label={`${t('projects.watchDemo')} — ${project.title}`}
+          className="relative aspect-video w-full overflow-hidden bg-black focus-visible:outline-offset-[-4px]"
+        >
+          <img src={project.demo.poster} loading="lazy" alt="" className="size-full object-cover" />
+          <span className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/90 to-transparent px-5 pt-12 pb-4 text-sm font-semibold text-white">
+            <Play className="size-4 fill-current" />
+            {t('projects.watchDemo')}
+            <span className="ml-auto font-mono-tech text-xs">{project.demo.duration}</span>
+          </span>
+        </button>
+      ) : (
+        <ProjectTopologyPreview projectId={project.id} />
+      )}
 
       <div className="flex flex-1 flex-col justify-between gap-5 p-6">
         {/* Title & Concise Overview */}
@@ -320,9 +328,11 @@ function ProjectCard({
 
 function ProjectDetailSheet({
   project,
+  playDemo,
   onClose,
 }: {
   project: Project | null;
+  playDemo: boolean;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
@@ -366,11 +376,22 @@ function ProjectDetailSheet({
               </Dialog.Close>
             </div>
 
-            {/* Topology Preview inside Sheet */}
-            <ProjectTopologyPreview projectId={project.id} />
+            {!project.demo && <ProjectTopologyPreview projectId={project.id} />}
 
             {/* Scrollable Body */}
             <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+              {project.demo && (
+                <video
+                  className="aspect-video w-full rounded-xl bg-black"
+                  aria-label={`${t('projects.watchDemo')} — ${project.title}`}
+                  src={project.demo.src}
+                  poster={project.demo.poster}
+                  controls
+                  playsInline
+                  autoPlay={playDemo}
+                  preload="none"
+                />
+              )}
               <div>
                 <h4 className="font-mono-tech text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)]">
                   {t('projects.overviewHeading')}

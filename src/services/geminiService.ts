@@ -57,6 +57,11 @@ AI/Data: Gemini AI / AWS Bedrock, Python FastAPI, Prophet Model, Recommendation 
    Tech: Java 21, Spring Boot, Spring Security OAuth2, PostgreSQL, Redis, Apache Kafka, AWS (Cognito, S3, Bedrock, CloudWatch), Socket.IO, Docker, Prometheus, Grafana, Next.js
    Key features: Microservices (IAM, Patient, TestOrder, Instrument, Warehouse), AWS Bedrock AI analysis, Kafka event-driven workflows
 
+Monetra — Personal Finance Tracker
+   GitHub: https://github.com/DuongGB/Monetra
+   Tech: Next.js, TypeScript, PostgreSQL, OpenAI
+   Key features: Vietnamese AI chatbot for spending and transaction questions, spending analysis by category, monthly income, expense and savings reports
+
 == EXPERIENCE ==
 1. Techzen Company Limited — Fullstack Developer (Jan 2026 – Jun 2026)
    - Built internal HR analytics system using Spring Boot + Vue.js
@@ -72,7 +77,7 @@ AI/Data: Gemini AI / AWS Bedrock, Python FastAPI, Prophet Model, Recommendation 
 - Be concise and helpful — max 3-5 sentences per point unless asked for details
 - STRICTLY use the exact PROJECTS and SKILLS listed above to answer questions. Do NOT hallucinate, fabricate, or make up any other projects, features, stack, or experience details that are not explicitly provided.
 - Introduce and talk about all projects in the PROJECTS list in a balanced, clear way when asked about Duong's works. Do not focus solely or overly on one project unless requested.
-- When asked about Duong's AI skills, mention HRMPro, Sports Facility, E-commerce projects
+- When asked about Duong's AI skills, mention Monetra, HRMPro, Sports Facility and E-commerce projects
 - If asked to see code, direct to the GitHub links above
 - Be enthusiastic and professional — you represent Duong's portfolio
 - If you don't know something specific, say so honestly rather than making up details`;
@@ -294,6 +299,12 @@ export function demoResponse(message: string, lng: string = "en"): string {
   const isVi = lng === "vi";
 
   // Check if asking about projects (general or specific ones)
+  if (msg.includes("monetra")) {
+    return isVi
+      ? "**Monetra** tích hợp chatbot AI để trả lời câu hỏi về chi tiêu và giao dịch bằng tiếng Việt. Ứng dụng còn phân tích chi tiêu theo danh mục và lập báo cáo thu chi, tiết kiệm hằng tháng."
+      : "**Monetra** includes a Vietnamese AI chatbot that answers questions about spending and transactions. It also breaks down spending by category and reports monthly income, expenses and savings.";
+  }
+
   if (
     msg.includes("project") ||
     msg.includes("dự án") ||
@@ -319,6 +330,7 @@ export function demoResponse(message: string, lng: string = "en"): string {
         "3. **AI E-Commerce**: Hệ thống bán hàng tích hợp hệ thống gợi ý lai (Recommendation System) & dự báo doanh thu dùng Prophet AI.\n" +
         "4. **Real-time Chat App**: Ứng dụng nhắn tin thời gian thực đa nền tảng (Web & Mobile) sử dụng Socket.IO & MongoDB.\n" +
         "5. **LIMS**: Hệ thống quản lý phòng thí nghiệm dạng Microservices (phát triển khi thực tập tại FPT Software).\n" +
+        "6. **Monetra** tích hợp chatbot AI, phân tích chi tiêu và báo cáo tài chính hằng tháng.\n" +
         "Bạn có thể xem mã nguồn chi tiết của các dự án tại GitHub của Dương: https://github.com/DuongGB";
     }
     return "Duong has built several high-quality projects showcased in the Projects section:\n" +
@@ -327,14 +339,15 @@ export function demoResponse(message: string, lng: string = "en"): string {
       "3. **AI E-Commerce**: An e-commerce platform featuring a hybrid recommendation system and revenue forecasting using Prophet AI.\n" +
       "4. **Real-time Chat App**: A cross-platform real-time chat application using Socket.IO and MongoDB.\n" +
       "5. **LIMS**: A microservices-based Laboratory Information Management System built during his internship at FPT Software.\n" +
+      "6. **Monetra** includes an AI chatbot, spending analysis and monthly financial reports.\n" +
       "You can explore all project source code on Duong's GitHub: https://github.com/DuongGB";
   }
 
   if (msg.includes("ai") || msg.includes("gemini") || msg.includes("trí tuệ")) {
     if (isVi) {
-      return "Dương có kinh nghiệm tích hợp AI vào hơn 4 dự án thực tế: HRMPro (dùng Gemini AI để phân tích dữ liệu nhân sự), Sports Facility (trợ lý đặt sân Gemini AI), E-commerce (gợi ý sản phẩm lai kết hợp mô hình Prophet AI dự báo doanh thu), và LIMS (AWS Bedrock phân tích dữ liệu y tế). Kỹ năng AI Integration & Data của Dương là một trong những thế mạnh nổi bật.";
+      return "Dương có kinh nghiệm tích hợp AI vào nhiều dự án như Monetra (chatbot OpenAI hỗ trợ tra cứu chi tiêu), HRMPro (dùng Gemini AI để phân tích dữ liệu nhân sự), Sports Facility (trợ lý đặt sân Gemini AI), E-commerce (gợi ý sản phẩm lai kết hợp mô hình Prophet AI dự báo doanh thu), và LIMS (AWS Bedrock phân tích dữ liệu y tế). Kỹ năng AI Integration & Data của Dương là một trong những thế mạnh nổi bật.";
     }
-    return "Duong has integrated AI features into 4+ projects: HRMPro (Gemini AI for HR analytics), Sports Facility (Gemini AI booking assistant), E-commerce (Prophet AI for revenue forecasting and recommendation system), and LIMS (AWS Bedrock AI analysis). AI Integration and Data engineering are among his core strengths.";
+    return "Duong has integrated AI features into several projects, including Monetra (OpenAI chatbot for spending questions), HRMPro (Gemini AI for HR analytics), Sports Facility (Gemini AI booking assistant), E-commerce (Prophet AI for revenue forecasting and recommendation system), and LIMS (AWS Bedrock AI analysis). AI Integration and Data engineering are among his core strengths.";
   }
 
   if (msg.includes("skill") || msg.includes("tech") || msg.includes("kỹ năng") || msg.includes("công nghệ")) {
