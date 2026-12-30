@@ -118,9 +118,32 @@ export const SKILLS: SkillCategory[] = [
   },
 ];  
 
+const hrmDemo = { src: "/demos/hrmpro-demo.mp4", poster: "/demos/hrmpro-demo.jpg", duration: "0:52" };
+const sportsDemo = { src: "/demos/sports-center.mp4", poster: "/demos/sports-center.jpg", duration: "1:00" };
+const monetra = {
+  id: "7",
+  githubUrl: "https://github.com/DuongGB/Monetra",
+  liveUrl: "",
+  techStack: ["Next.js", "TypeScript", "PostgreSQL", "OpenAI"],
+  demo: { src: "/demos/monetra.mp4", poster: "/demos/monetra.jpg", duration: "1:15" },
+};
+
 export const PROJECTS: Project[] = [
   {
+    ...monetra,
+    title: "Monetra — Personal Finance Tracker",
+    description: "Ask an AI chatbot about your spending and explore monthly reports across wallets and bank accounts.",
+    features: [
+      "Ask the chatbot in Vietnamese how much you’ve spent this month or request recent transactions.",
+      "Break down spending by category to see where most of your money goes.",
+      "Compare income, expenses and savings rates in monthly reports.",
+      "Transfer funds between wallets without counting them as income or expenses.",
+      "Find transactions by month, wallet, category or type.",
+    ],
+  },
+  {
     id: "6",
+    demo: hrmDemo,
     title: "Human Resource Management System",
     description:
       "Full-stack Human Resource Management platform with AI-powered analytics, automated HR workflows and role-based access across administrator, manager and employee modules. Integrates Gemini AI for intelligent report generation, workforce insights, and HR data analysis.",
@@ -155,6 +178,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "5",
+    demo: sportsDemo,
     title: "Sports Facility Booking & Operations Platform",
     description:
       "Enterprise-grade sports court booking and operations platform with online payment, QR check-in, AI booking assistance, real-time staff notifications and an admin management dashboard.",
@@ -444,7 +468,20 @@ export const SERVICES: Service[] = [
 
 export const PROJECTS_VI: Project[] = [
   {
+    ...monetra,
+    title: "Monetra — Quản lý tài chính cá nhân",
+    description: "Hỏi chatbot AI về chi tiêu và xem báo cáo thu chi hằng tháng trên nhiều ví và tài khoản ngân hàng.",
+    features: [
+      "Hỏi chatbot bằng tiếng Việt về tổng chi tiêu trong tháng hoặc các giao dịch gần nhất.",
+      "Phân tích chi tiêu theo danh mục để biết khoản nào chiếm tỷ trọng lớn nhất.",
+      "So sánh thu nhập, chi tiêu và tỷ lệ tiết kiệm trong báo cáo tháng.",
+      "Chuyển tiền giữa các ví mà không làm thay đổi tổng thu chi.",
+      "Tra cứu giao dịch theo tháng, ví, danh mục hoặc loại giao dịch.",
+    ],
+  },
+  {
     id: "6",
+    demo: hrmDemo,
     title: "Hệ thống Quản trị Nhân sự Toàn diện (HRMPro)",
     description:
       "Nền tảng Quản trị Nhân sự toàn diện với phân tích dữ liệu ứng dụng AI, quy trình HR tự động và kiểm soát truy cập phân quyền giữa Quản trị viên, Quản lý và Nhân viên. Tích hợp Gemini AI để tạo báo cáo thông minh, phân tích lực lượng lao động và thấu hiểu dữ liệu nhân sự.",
@@ -479,6 +516,7 @@ export const PROJECTS_VI: Project[] = [
   },
   {
     id: "5",
+    demo: sportsDemo,
     title: "Nền tảng Đặt Sân & Vận Hành Trung Tâm Thể Thao",
     description:
       "Nền tảng đặt sân và vận hành cơ sở thể thao cấp doanh nghiệp với thanh toán trực tuyến, check-in bằng mã QR, trợ lý đặt sân AI, thông báo thời gian thực cho nhân viên và dashboard quản trị toàn diện.",

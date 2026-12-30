@@ -7,6 +7,7 @@ export interface Project {
   techStack: string[];
   githubUrl: string;
   liveUrl: string;
+  demo?: { src: string; poster: string; duration: string };
   image?: string;
   featured?: boolean;
 }

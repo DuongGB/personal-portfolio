@@ -127,6 +127,7 @@
     "deepDive": "Deep Dive Architecture",
     "sourceCode": "Source Code",
     "liveDemo": "Live Demo",
+    "watchDemo": "Watch demo",
     "liveInstance": "Live Instance",
     "briefBadge": "PROJECT ARCHITECTURE BRIEF",
     "overviewHeading": "OVERVIEW & PURPOSE",
@@ -192,7 +193,7 @@
     "copyright": "© {{year}} Duong Nguyen · Built with React 19, TypeScript & Tailwind CSS."
   },
   "aiChat": {
-    "title": "AI Assistant",
+    "title": "AI",
     "statusOnline": "Gemini Online",
     "statusOffline": "Demo Mode",
     "suggestedTitle": "Ask me anything",
